@@ -30,7 +30,7 @@ const POI = {
   vez: {
     pt: [-5.51, 469.5, 1.6], label: 'Věž',
     html: `<h4>Věž a sdružené okno</h4>
-      <p>Válcová věž je prolomena dvěma <strong>sdruženými půlkruhově zaklenutými okny</strong> na jihu a severu (bifora): dva oblouky, uprostřed válcový sloupek s krychlovou hlavicí, v hlubokém portálu tmavé lamelové okenice. Na vrcholu je zlacený kříž.</p>
+      <p>Válcová věž je prolomena dvěma <strong>sdruženými půlkruhově zaklenutými okny</strong> na jihu a severu (bifora): dva oblouky, uprostřed válcový sloupek, v hlubokém portálu tmavé lamelové okenice. Na vrcholu je zlacený kříž.</p>
       <figure><img loading="lazy" src="assets/img/foto/14-historicka-fotografie-1960.jpg" alt="Historická fotografie rotundy"><figcaption>Dobová fotografie, 60. léta 20. stol. – Jana Zemanová, CC BY-SA 4.0, Wikimedia Commons</figcaption></figure>`,
   },
   apsida: {
@@ -48,7 +48,7 @@ const POI = {
   chata: {
     pt: [-36.0, 460.4, 98.0], label: 'Boumova chata',
     html: `<h4>Boumova chata</h4>
-      <p>Turistická chata jižně pod vrcholem (v modelu zjednodušený blok podle dat ZABAGED). Z terénu a ortofota ČÚZK je převzata i přístupová cesta a okolní les.</p>
+      <p>Turistická chata jižně pod vrcholem hory.</p>
       <figure><img loading="lazy" src="assets/img/foto/06-prehledovy-pohled-Sedlacek.jpg" alt="Přehledový pohled na rotundu"><figcaption>Přehledový pohled s okolím – Jiří Sedláček, CC BY-SA 3.0, Wikimedia Commons</figcaption></figure>`,
   },
   les: {
