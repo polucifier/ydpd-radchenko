@@ -36,6 +36,7 @@ Webová aplikace: **https://polucifier.github.io/ydpd-radchenko/**
 - **Software**: SketchUp 2026, Python (numpy, Pillow, shapely), Google model-viewer 4.4.0 (Apache-2.0), Photo Sphere Viewer 5.15.1 + Markers plugin (MIT) s three.js r185, HDRI *Kloofendal 48d Partly Cloudy (Pure Sky)* – Poly Haven (CC0), textury *WoodSiding012* a *Plaster007* – ambientCG (CC0), *green_metal_rust* – Poly Haven (CC0).
 - **Textury rotundy**: `source/textures/` – v2 sada (02 hladká omítka z ambientCG Plaster007, 04 dveře z Poly Haven green_metal_rust – CC0) a původní procedurální sada včetně šindele `03-sindel.jpg` (6 řad na dlaždici 0,96 × 0,96 m); generátory jsou tamtéž. Šindel na střechách se do GLB mapuje analyticky (`source/scripts/merge_scene.py`, funkce `roof_uv`) – kruhové řady kolem osy každé střechy (U = azimut s celočíselným počtem opakování, V = délka po poledníku), takže se textura na kuželových střechách netrhá.
 - **Panoramata**: `assets/pano/` – 4 ekvikrektangulární panoramata 4096×2048 px vyrenderovaná z webové scény (three.js) a sešitá skriptem.
+- **Kruhové řady šindele v SKP**: SketchUp sám neumí na kuželové střeše mapovat texturu po kruzích (`Projected` je jen plošná projekce a láme se). Připravený import `source/roof-dae/strechy-sindel-kruhy.dae` (+ `03-sindel.jpg`) obsahuje tři střešní pláště se stejnou geometrií a předpočítanými UV souřadnicemi (kruhy kolem osy, dlaždice 0,96 m) – po importu do SKP sedí přes původní střechy, stačí smazat staré plochy s materiálem `Sindel`.
 
 ## Lokální spuštění
 
