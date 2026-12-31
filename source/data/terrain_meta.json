@@ -1,0 +1,18 @@
+{
+ "5m": {
+  "n": 261,
+  "spacing": 5,
+  "zmin": 256.71905382374166,
+  "zmax": 460.68628838603075,
+  "half": 650.0
+ },
+ "8m": {
+  "n": 163,
+  "spacing": 8,
+  "zmin": 256.71905382374166,
+  "zmax": 460.6448745397264,
+  "half": 650.0
+ },
+ "base_elevation_m": 460.6,
+ "note": "Hodnota base_elevation_m = v\u00fd\u0161ka DMR 5G v ose rotundy (st\u0159ed m\u0159\u00ed\u017eky). Do t\u00e9to Z (SketchUp) / Y (glTF) se posouv\u00e1 model rotundy s po\u010d\u00e1tkem v pat\u011b."
+}

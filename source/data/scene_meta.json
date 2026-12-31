@@ -1,0 +1,25 @@
+{
+ "nazev": "Rotunda sv. Ji\u0159\u00ed a sv. Vojt\u011bcha na \u0158\u00edpu \u2013 okol\u00ed 1300 x 1300 m",
+ "stred_SJTSK": [
+  -747555.3,
+  -1008783.0
+ ],
+ "stred_WGS84": [
+  14.289528052788613,
+  50.386457353344895
+ ],
+ "aeqd_proj": "+proj=aeqd +lat_0=50.386457353344895 +lon_0=14.289528052788613 +datum=WGS84 +units=m +no_defs",
+ "half_size_m": 650.0,
+ "half_tex_m": 665.0,
+ "dmr_bbox_SJTSK": [
+  -748311.3263291379,
+  -1009539.0259948374,
+  -746799.2721782313,
+  -1008026.9718293088
+ ],
+ "dmr_size_px": [
+  1513,
+  1513
+ ],
+ "local_axes": "E = +x (vychod), N = +y (sever); v glTF X=E, Y=vyska, Z=-N"
+}

@@ -1,0 +1,13 @@
+{
+ "stromy_celkem": 28978,
+ "les_1_30": 24900,
+ "hero_ring_1_15_do_100m": 1867,
+ "kroviny": 2144,
+ "sady": 67,
+ "listnate": 27132,
+ "jehlicnate": 1846,
+ "vyska_min_m": 2.5012835779482288,
+ "vyska_max_m": 24.997144490500016,
+ "lod_celkem": 2904,
+ "pozn": "1/30 m2 = hex mrizka ~5.89 m s jitterem; hero ring 1/15 m2 (~4.16 m); vyjmuty budovy (+3 m), cesty (+1.8 m), silnice (+3 m), okruh 14 m okolo rotundy"
+}

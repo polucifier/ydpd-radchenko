@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotunda sv. Jiří a sv. Vojtěcha na Řípu – 3D model a virtuální prohlídka</title>
+<meta name="description" content="Semestrální práce 155YDPD: 3D model rotundy sv. Jiří a sv. Vojtěcha na Řípu v SketchUpu, terén a okolí vrchu Říp, virtuální prohlídka a podklady.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232f2a24'/%3E%3Cpath d='M13 26V6h6v20zM8 13h16v5H8z' fill='%23d8b25c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="module" src="assets/vendor/model-viewer.min.js"></script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">155YDPD · Semestrální práce · ČVUT FSv, Katedra geomatiky · 2026</p>
+    <h1>Rotunda sv. Jiří a sv. Vojtěcha<br><span>na Řípu</span></h1>
+    <p class="lead">3D model stavby vytvořený v SketchUpu, zasazený do terénu vrchu Říp s okolím a lesem, s interaktivní virtuální prohlídkou, popisem, historií a použitými podklady.</p>
+    <div class="chips">
+      <span class="chip">SketchUp 2026</span>
+      <span class="chip">glTF / GLB</span>
+      <span class="chip">DMR 5G &amp; ortofoto ČÚZK</span>
+      <span class="chip">29 000 stromů (instancing)</span>
+      <span class="chip">model-viewer</span>
+    </div>
+  </div>
+</header>
+
+<nav id="nav" aria-label="Sekce">
+  <div class="wrap nav-in">
+    <a href="#prohlidka" class="active">Prohlídka</a>
+    <a href="#popis">Popis</a>
+    <a href="#historie">Historie</a>
+    <a href="#podklady">Podklady</a>
+    <a href="#zdroje">Zdroje</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ================= PROHLIDKA ================= -->
+<section id="prohlidka" class="section">
+  <div class="wrap">
+    <h2>Virtuální prohlídka</h2>
+    <p class="sub">Interaktivní 3D prohlížení scény i samotné rotundy. Tažením myší (nebo prstem) otáčíte, kolečkem přibližujete. Kliknutím na <span class="hot-dot"></span> body zobrazíte popisek.</p>
+
+    <div class="viewer-bar">
+      <div class="seg" role="tablist" aria-label="Model">
+        <button class="seg-btn active" data-model="scene" role="tab">Celá scéna (terén + okolí)</button>
+        <button class="seg-btn" data-model="detail" role="tab">Detail rotundy</button>
+      </div>
+      <label class="switch"><input type="checkbox" id="autorotate"> automatické otáčení</label>
+    </div>
+
+    <div class="viewer-card">
+      <div class="viewer-wrap" id="wrap-scene">
+        <model-viewer id="mv-scene" src="assets/model/scena_web.glb" alt="3D model rotundy na Řípu s terénem a okolím"
+          camera-controls touch-action="pan-y" interaction-prompt="none"
+          camera-orbit="0deg 64deg 50m" camera-target="0m 463.5m 0m" field-of-view="38deg"
+          min-camera-orbit="auto auto 3m" max-camera-orbit="auto auto 2500m"
+          min-field-of-view="12deg" max-field-of-view="60deg"
+          environment-image="assets/vendor/sky_1k.hdr" tone-mapping="aces" exposure="0.95"
+          shadow-intensity="0" loading="eager" reveal="auto"
+          interpolation-decay="120">
+          <div slot="progress-bar" class="bar"><div></div></div>
+          <button slot="hotspot-rot" class="hotspot" data-position="0m 468.5m 4.4m" data-normal="0m 0m 1m" data-title="Rotunda sv. Jiří a sv. Vojtěcha" data-text="Románská rotunda na vrcholu Řípu. Vlastní 3D model podle plánů, řezů a fotografií – zdivo, římsy, střechy, okna, portál, dveře, sdružená okna věže a kříž.">Rotunda</button>
+          <button slot="hotspot-chata" class="hotspot" data-position="-36m 461.2m 98m" data-normal="0m 1m 0m" data-title="Boumova chata" data-text="Turistická chata jižně pod vrcholem – v modelu zjednodušený blok (ZABAGED), stejně jako v datech terénu.">Boumova chata</button>
+          <button slot="hotspot-les" class="hotspot" data-position="52m 449m 70m" data-normal="0m 1m 0m" data-title="Les na Řípu" data-text="27 132 listnatých a 1 846 jehličnatých stromů (ZABAGED, cvičení 10) rozmístěných v lese podle dat; v GLB jsou kresleny pomocí EXT_mesh_gpu_instancing.">Les</button>
+        </model-viewer>
+        <div class="cam-btns" id="cams-scene">
+          <button data-target="0m 463.5m 0m" data-orbit="0deg 64deg 50m" data-fov="38deg">Rotunda od jihu</button>
+          <button data-target="0m 463.5m 0m" data-orbit="6deg 71deg 62m" data-fov="36deg">Ptačí perspektiva</button>
+          <button data-target="0m 385m 0m" data-orbit="25deg 62deg 780m" data-fov="40deg">Celý vrch Říp</button>
+          <button data-target="-36m 456m 98m" data-orbit="-15deg 62deg 95m" data-fov="40deg">Boumova chata</button>
+          <button data-target="0m 340m 0m" data-orbit="-40deg 55deg 1500m" data-fov="42deg">Široké okolí</button>
+        </div>
+      </div>
+
+      <div class="viewer-wrap hidden" id="wrap-detail">
+        <model-viewer id="mv-detail" src="assets/model/rotunda.glb" alt="Detailní 3D model rotundy sv. Jiří na Řípu"
+          camera-controls touch-action="pan-y" interaction-prompt="none"
+          camera-orbit="30deg 68deg 34m" camera-target="0m 8m 0m" field-of-view="38deg"
+          min-camera-orbit="auto auto 1m" max-camera-orbit="auto auto 200m"
+          min-field-of-view="12deg" max-field-of-view="60deg"
+          environment-image="assets/vendor/sky_1k.hdr" skybox-image="assets/vendor/sky_1k.hdr" skybox-height="8m"
+          tone-mapping="aces" exposure="1.0" shadow-intensity="0"
+          loading="lazy" reveal="auto" interpolation-decay="120">
+          <div slot="progress-bar" class="bar"><div></div></div>
+          <button slot="hotspot-portal" class="hotspot" data-position="0m 2.4m 4.35m" data-normal="0m 0m 1m" data-title="Jižní portál" data-text="Půlkruhově zaklenutý portál s hladkým ostěním. Světlost 1,14 m, výška po překlad 2,10 m; ostění 1,66 m, vrchol 3,31 m. Dvoukřídlé kovové dveře (tmavě zelený patinovaný plech) vsazené 0,37 m do zdi, nad překladem půlkruhová luneta.">Portál</button>
+          <button slot="hotspot-portal2" class="hotspot" data-position="0m 5.1m 4.45m" data-normal="0m 0m 1m" data-title="Jižní okna lodi" data-text="Dvě úzká okna s šikmými špaletami (světlost 0,62 × 1,46 m), nesymetricky vůči portálu – západní ~30° a východní ~13° od jihu. Špalety se sbíhají k úzké tmavé zasklené štěrbině.">Okna lodi</button>
+          <button slot="hotspot-tower" class="hotspot" data-position="-5.5m 12.1m 2.75m" data-normal="0m 0m 1m" data-title="Věž se sdruženým oknem" data-text="Válcová věž (v. Ø 5,15 m, po římsu 13,32 m) se dvěma sdruženými půlkruhově zaklenutými okny (jih a sever). Světlost 1,46 × 1,63 m, dva oblouky o poloměru 0,295 m, střední sloupek s krychlovou hlavicí, tmavé lamelové okenice.">Sdružené okno věže</button>
+          <button slot="hotspot-apse" class="hotspot" data-position="6.6m 3.9m 1.3m" data-normal="1m 0m 0.4m" data-title="Apsida" data-text="Půlkruhová apsida na východě (v. Ø 5,38 m, po římsu 5,11 m) se třemi malými okny. Střecha je odvozena z historického řezu B. Gruebera (1871).">Apsida</button>
+          <button slot="hotspot-cross" class="hotspot" data-position="-5.5m 16.15m 0m" data-normal="0m 1m 0m" data-title="Kříž" data-text="Zlacený kříž na vrcholu věže (do Z ≈ 16,26 m). Výška břevna ≈ 1,5 m, rozpětí ≈ 0,8 m, čtvercový průřez 0,10 × 0,10 m, na patce koule.">Kříž</button>
+        </model-viewer>
+        <div class="cam-btns" id="cams-detail">
+          <button data-target="0m 8m 0m" data-orbit="30deg 68deg 34m" data-fov="38deg">Celkový pohled</button>
+          <button data-target="0m 2.4m 3.6m" data-orbit="0deg 82deg 11m" data-fov="40deg">Portál</button>
+          <button data-target="0m 6m 1.5m" data-orbit="4deg 78deg 21m" data-fov="38deg">Jižní průčelí</button>
+          <button data-target="-5.5m 11.9m 1.8m" data-orbit="12deg 80deg 13m" data-fov="38deg">Věž a sdružené okno</button>
+          <button data-target="4.8m 4.0m 1.2m" data-orbit="55deg 78deg 16m" data-fov="38deg">Apsida</button>
+          <button data-target="0m 8m 0m" data-orbit="180deg 68deg 34m" data-fov="38deg">Od severu</button>
+          <button data-target="0m 6.5m 0m" data-orbit="20deg 36deg 36m" data-fov="38deg">Ptačí perspektiva</button>
+        </div>
+      </div>
+    </div>
+    <p class="hint">Tip: v režimu <em>Detail rotundy</em> se scéna načte zvlášť (menší soubor <code>rotunda.glb</code>, 1,9 MB); celá scéna <code>scena_web.glb</code> má 11,3 MB. Model lze stáhnout níže v sekci Podklady / Zdroje.</p>
+  </div>
+</section>
+
+<!-- ================= POPIS ================= -->
+<section id="popis" class="section alt">
+  <div class="wrap">
+    <h2>Popis stavby a modelu</h2>
+    <div class="cols">
+      <div>
+        <p><strong>Rotunda sv. Jiří a sv. Vojtěcha</strong> je kamenná orientovaná stavba z opukových kvádříků na vrcholu hory Říp (okres Litoměřice). Sestává z <strong>kruhové lodi</strong>, na východě k ní přiléhá <strong>půlkruhová apsida</strong>, na západě <strong>válcová věž</strong>. Stavba je dnes omítnutá. Vstup na jižní straně lodi tvoří půlkruhově zaklenutý <strong>portál s hladkým ostěním</strong>.</p>
+        <p>Loď je prolomena dvěma okny na jižní straně (větší a užší), apsida třemi malými okny a válcovou věž na jihu a severu <strong>sdružené okno</strong> (bifora) s válcovými sloupky. Hlavní římsa všech tří částí je vyžlabena (cavetto). Střechy jsou úzké, kuželovité s poněkud vypuklými stranami; v současnosti jsou kryté cementovými deskami, v modelu je použita textura dřevěného šindele odpovídající historickým řezům.</p>
+        <p class="quote">Zdroj popisu: Národní památkový ústav, <a href="https://www.pamatkovykatalog.cz/hora-rip-s-rotundou-sv-jiri-15336992" target="_blank" rel="noopener">Památkový katalog – hora Říp s rotundou sv. Jiří</a> (přístup 2026).</p>
+      </div>
+      <div>
+        <figure class="polaroid"><a class="zoom" href="assets/img/foto/07-detail-rotundy-Sedlacek.jpg" data-cap="Rotunda od jihovýchodu — Jiří Sedláček, CC BY-SA 3.0"><img src="assets/img/foto/07-detail-rotundy-Sedlacek.jpg" alt="Rotunda od jihovýchodu" loading="lazy"></a><figcaption>Rotunda od jihovýchodu · Jiří Sedláček, CC BY-SA 3.0</figcaption></figure>
+      </div>
+    </div>
+
+    <h3>Rozměry modelu</h3>
+    <div class="table-wrap">
+    <table class="facts">
+      <thead><tr><th>část</th><th>půdorys</th><th>výška</th><th>poznámka</th></tr></thead>
+      <tbody>
+        <tr><td>Loď</td><td>v. Ø <strong>8,44 m</strong> (s římsou 8,92 m)</td><td>zdivo po římsu <strong>7,96 m</strong>, vrchol klenby <strong>11,08 m</strong></td><td>kruhová, zděná; 2 úzká okna na jihu (0,62 × 1,46 m, úzká tmavá štěrbina)</td></tr>
+        <tr><td>Apsida</td><td>v. Ø <strong>5,38 m</strong> (s římsou 5,83 m)</td><td>po římsu <strong>5,11 m</strong>, vrchol <strong>6,93 m</strong></td><td>půlkruhová; 3 malá okna (0°, ±70° od východu)</td></tr>
+        <tr><td>Věž</td><td>v. Ø <strong>5,15 m</strong> (s římsou 5,61 m)</td><td>po římsu <strong>13,32 m</strong>, vrchol střechy <strong>14,64 m</strong></td><td>2 sdružená okna (jih/sever): 1,46 × 1,63 m, dva oblouky r 0,295 m, sloupek s hlavicí; kříž do 16,26 m</td></tr>
+        <tr><td>Portál</td><td>ostění <strong>1,66 m</strong>; světlost <strong>1,14 m</strong></td><td>ostění <strong>3,31 m</strong>; překlad <strong>2,10 m</strong>; luneta do <strong>3,02 m</strong></td><td>jižní strana; dvoukřídlé dveře 2 × 0,57 × 2,10 m, vsazené 0,37 m; prahy +0,20 m</td></tr>
+        <tr><td>Římsy</td><td>—</td><td>—</td><td>cavetto (vyžlabená římsa) na všech třech částech</td></tr>
+        <tr><td>Střechy</td><td>—</td><td>stoupání: apsida 1,83 m, loď 3,12 m, věž 1,32 m</td><td>tvary odvozeny z historického řezu B. Gruebera (1871) a upraveny na výšky dle řezu 03</td></tr>
+        <tr><td>Kříž</td><td>rozpětí <strong>≈ 0,80 m</strong></td><td>výška břevna <strong>≈ 1,5 m</strong></td><td>čtvercový průřez 0,10 × 0,10 m, zlacený, na patce koule</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="hint">Výšky jsou uváděny od základny rotundy (úroveň podlahy, v terénu cca 460,6 m n. m. dle DMR 5G). Hodnoty vycházejí z řezu 03 (Nováček 2011) a fotogrammetrických měření na fotografiích (Wikimedia Commons); nejistota ±3–5 cm.</p>
+
+    <h3>Části modelu</h3>
+    <div class="grid3">
+      <div class="feature"><h4>Zdivo</h4><p>Tři duté válce (loď, apsida, věž) – vnější a vnitřní plocha, omítnutá texturou zvětralé krémově okrové omítky.</p></div>
+      <div class="feature"><h4>Římsy</h4><p>Vyžlabené (cavetto) korunní římsy po obvodu všech tří částí, světlá hladká omítka.</p></div>
+      <div class="feature"><h4>Střechy</h4><p>Kónické/parabolické střechy odvozené z řezu Gruebera 1871: šindelová textura, hladké napojení na římsu.</p></div>
+      <div class="feature"><h4>Okna</h4><p>Komponenta <code>Okno</code> (5×): šikmé špalety 0,5 m hluboké, vnější otvor 0,62 × 1,46 m, vnitřní úzká štěrbina s rámem; v ose 5 mm vůle.</p></div>
+      <div class="feature"><h4>Portál a dveře</h4><p>Třívrstvý kamenný portál (2 cm + 5 cm + 37 cm) s archivoltou, lunetou a dvoukřídlými patinovanými kovovými dveřmi.</p></div>
+      <div class="feature"><h4>Sdružená okna věže</h4><p>Bifora se dvěma oblouky, středním sloupkem a tmavými lamelovými okenicemi, hluboký portál 0,5 m.</p></div>
+      <div class="feature"><h4>Kříž</h4><p>Zlacený kříž na vrcholu věže, břevna 0,10 × 0,10 m, na kulové patce.</p></div>
+      <div class="feature"><h4>Terén a okolí</h4><p>1300 × 1300 m terénu (DMR 5G, 5m mřížka) s ortofotem 4096², zjednodušená Boumova chata a les.</p></div>
+      <div class="feature"><h4>Vegetace</h4><p>28 978 stromů (ZABAGED): 27 132 listnatých, 1 846 jehličnatých; v GLB instancovaných jedním draw callem na druh.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HISTORIE ================= -->
+<section id="historie" class="section">
+  <div class="wrap">
+    <h2>Historie</h2>
+    <p class="sub">Podle oficiálního webu rotundy <a href="https://rotundarip.cz/" target="_blank" rel="noopener">rotundarip.cz</a> (přístup 2026).</p>
+    <div class="cols">
+      <div class="timeline">
+        <div class="tl"><span class="tl-y">10. stol.?</span><p>Předpokládaná první stavba v souvislosti s christianizací místa s přetrvávajícím pohanským kultem; o předchozí stavbě není nic jistého.</p></div>
+        <div class="tl"><span class="tl-y">1126</span><p><strong>První písemná zmínka.</strong> Kníže Soběslav I. dal obnovit zbořenou kapli a olomoucký biskup Jindřich Zdík ji slavnostně vysvětil (kronika tzv. Kanovníka vyšehradského). Předpokládá se dnešní půdorys i tvar.</p></div>
+        <div class="tl"><span class="tl-y">1273</span><p>Papežská listina připomíná kostel sv. Vojtěcha; sv. Jiří je s rotundou doložen až na počátku 16. století.</p></div>
+        <div class="tl"><span class="tl-y">14. stol.</span><p>Rotunda plní funkci farního kostela pro okolní vesnice.</p></div>
+        <div class="tl"><span class="tl-y">1577</span><p>Strahovští premonstráti prodávají Říp Vilémovi z Rožmberka. Za Lobkoviců zaniká řípská fara a kostel přechází pod správu roudnického proboštství; více než 400 let patří k roudnickému klášteru.</p></div>
+        <div class="tl"><span class="tl-y">17.–18. stol.</span><p>Období poutí, poustevny a hřbitova; josefínské reformy ruší hřbitov, poustevnu i poutní tradici.</p></div>
+        <div class="tl"><span class="tl-y">19. stol.</span><p>Národní obrození a obnovené poutě; roku <strong>1868</strong> byl z hory vylomen základní kámen pro stavbu Národního divadla. V letech <strong>1869–1881</strong> proběhla renovace, která dala stavbě dnešní podobu (okna, portál, krytina, dlažba).</p></div>
+        <div class="tl"><span class="tl-y">20. stol.</span><p>Další stavební úpravy za minulého režimu, kdy se z rotundy stal národní památník; rotunda i s horou byla prohlášena národní kulturní památkou.</p></div>
+        <div class="tl"><span class="tl-y">dnes</span><p>Křesťanský kostel, který stále slouží svému účelu. Prohlídky: duben–říjen o víkendech a svátcích (červenec–srpen denně). V rotundě je expozice a virtuální vyhlídka; věž neslouží jako rozhledna.</p></div>
+      </div>
+      <div class="stack">
+        <figure class="polaroid"><a class="zoom" href="assets/img/foto/14-historicka-fotografie-1960.jpg" data-cap="Historická fotografie, 60. léta 20. stol. — Jana Zemanová, CC BY-SA 4.0"><img loading="lazy" src="assets/img/foto/14-historicka-fotografie-1960.jpg" alt="Historická fotografie rotundy"></a><figcaption>60. léta 20. stol. · Jana Zemanová, CC BY-SA 4.0</figcaption></figure>
+        <figure class="polaroid"><a class="zoom" href="assets/img/foto/15-malba-Liebscher-19stol.jpg" data-cap="Karel Liebscher – malba rotundy, 19. století (public domain)"><img loading="lazy" src="assets/img/foto/15-malba-Liebscher-19stol.jpg" alt="Malba rotundy od K. Liebschera"></a><figcaption>Karel Liebscher, 19. stol. · public domain</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PODKLADY ================= -->
+<section id="podklady" class="section alt">
+  <div class="wrap">
+    <h2>Podklady k modelování</h2>
+    <p class="sub">Fotografie, plány, mapy a referenční snímky použité při tvorbě modelu. Kliknutím obrázek zvětšíte.</p>
+
+    <h3>Fotografie <span class="count">18</span></h3>
+    <p class="hint">Všechny snímky pocházejí z Wikimedia Commons a jsou užity pod licencemi uvedenými u jednotlivých fotek (kliknutím na licenci se otevře stránka souboru).</p>
+    <div class="grid4">
+<figure class="card"><a class="zoom" href="assets/img/foto/01-celkovy-pohled-2017.jpg" data-cap="Celkový pohled od jihu, 2017 — Ben Skála (Benfoto), CC BY-SA 4.0"><img loading="lazy" src="assets/img/foto/01-celkovy-pohled-2017.jpg" alt="Celkový pohled od jihu, 2017"></a><figcaption><strong>Celkový pohled od jihu, 2017</strong><span class="src">Ben Skála (Benfoto) · <a href="https://commons.wikimedia.org/wiki/File:Říp-rotunda2017.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></span></figcaption></figure>
+<figure class="card"><a class="zoom" href="assets/img/foto/02-celkovy-pohled-2017-b.jpg" data-cap="Celkový pohled z jiné strany — Ben Skála (Benfoto), CC BY-SA 4.0"><img loading="lazy" src="assets/img/foto/02-celkovy-pohled-2017-b.jpg" alt="Celkový pohled z jiné strany"></a><figcaption><strong>Celkový pohled z jiné strany</strong><span class="src">Ben Skála (Benfoto) · <a href="https://commons.wikimedia.org/wiki/File:Říp-rotunda2017b.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></span></figcaption></figure>
+<figure class="card"><a class="zoom" href="assets/img/foto/03-celkovy-pohled-2017-c.jpg" data-cap="Detail věže se sdruženým oknem — Ben Skála (Benfoto), CC BY-SA 4.0"><img loading="lazy" src="assets/img/foto/03-celkovy-pohled-2017-c.jpg" alt="Detail věže se sdruženým oknem"></a><figcaption><strong>Detail věže se sdruženým oknem</strong><span class="src">Ben Skála (Benfoto) · <a href="https://commons.wikimedia.org/wiki/File:Říp-rotunda2017c.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></span></figcaption></figure>
+<figure class="card"><a class="zoom" href="assets/img/foto/04-celkovy-pohled-2017-d.jpg" data-cap="Celkový pohled od jihu — Ben Skála (Benfoto), CC BY-SA 4.0"><img loading="lazy" src="assets/img/foto/04-celkovy-pohled-2017-d.jpg" alt="Celkový pohled od jihu"></a><figcaption><strong>Celkový pohled od jihu</strong><span class="src">Ben Skála (Benfoto) · <a href="https://commons.wikimedia.org/wiki/File:Říp-rotunda2017d.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></span></figcaption></figure>
+<figure class="card"><a class="zoom" href="assets/img/foto/05-celkovy-pohled-2017-e.jpg" data-cap="Celkový pohled — Ben Skála (Benfoto), CC BY-SA 4.0"><img loading="lazy" src="assets/img/foto/05-celkovy-pohled-2017-e.jpg" alt="Celkový pohled"></a><figcaption><strong>Celkový pohled</strong><span class="src">Ben Skála (Benfoto) · <a href="https://commons.wikimedia.org/wiki/File:Říp-rotunda2017e.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></span></figcaption></figure>
+<figure class="card"><a class="zoom" href="assets/img/foto/06-prehledovy-pohled-Sedlacek.jpg" data-cap="Přehledový pohled s okolím — Jiří Sedláček, CC BY-SA 3.0"><img loading="lazy" src="assets/img/foto/06-prehledovy-pohled-Sedlacek.jpg" alt="Přehledový pohled s okolím"></a><figcaption><strong>Přehledový pohled s okolím</strong><span class="src">Jiří Sedláček · <a href="https://commons.wikimedia.org/wiki/File:Overview_of_Rotunda_of_Saint_George_at_Říp_hill_near_Mnětěš,_Litoměřice_District.jpg" target="_blank" rel="noopener">CC BY-SA 3.0</a></span></figcaption></figure>
+<figure class="card"><a class="zoom" href="assets/img/foto/07-detail-rotundy-Sedlacek.jpg" data-cap="Detail rotundy od jihovýchodu — Jiří Sedláček, CC BY-SA 3.0"><img loading="lazy" src="assets/img/foto/07-detail-rotundy-Sedlacek.jpg" alt="Detail rotundy od jihovýchodu"></a><figcaption><strong>Detail rotundy od jihovýchodu</strong><span class="src">Jiří Sedláček · <a href="https://commons.wikimedia.org/wiki/File:Detail_view_of_Rotunda_of_Saint_George_at_Říp_hill_near_Mnětěš,_Litoměřice_District.jpg" target="_blank" rel="noopener">CC BY-SA 3.0</a></span></figcaption></figure>
+<figure class="card"><a class="zoom" href="assets/img/foto/08-portal-vstupu.jpg" data-cap="Jižní portál – detail ostění a dveří — Pohled 111 (foto Jiří Zelenka), CC BY-SA 4.0"><img loading="lazy" src="assets/img/foto/08-portal-vstupu.jpg" alt="Jižní portál – detail ostění a dveří"></a><figcaption><strong>Jižní portál – detail ostění a dveří</strong><span class="src">Pohled 111 (foto Jiří Zelenka) · <a href="https://commons.wikimedia.org/wiki/File:Rotunda_sv.Jiří_a_Vojtěcha_-_vchod_06.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></span></figcaption></figure>
+<figure class="card"><a class="zoom" href="assets/img/foto/09-pohled-od-severu.jpg" data-cap="Pohled od severu — PatrikPaprika, CC BY-SA 4.0"><img loading="lazy" src="assets/img/foto/09-pohled-od-severu.jpg" alt="Pohled od severu"></a><figcaption><strong>Pohled od severu</strong><span class="src">PatrikPaprika · <a href="https://commons.wikimedia.org/wiki/File:Říp,_rotunda_sv._Jiří,_od_severu.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></span></figcaption></figure>
+<figure class="card"><a class="zoom" href="assets/img/foto/10-letecky-pohled.jpg" data-cap="Letecký/dronový pohled – předloha pro hmotu a střechy — Hank.cz (Tomáš Hank), CC BY-SA 4.0"><img loading="lazy" src="assets/img/foto/10-letecky-pohled.jpg" alt="Letecký/dronový pohled – předloha pro hmotu a střechy"></a><figcaption><strong>Letecký/dronový pohled – předloha pro hmotu a střechy</strong><span class="src">Hank.cz (Tomáš Hank) · <a href="https://commons.wikimedia.org/wiki/File:Rotunda_sv.Jiří_na_hoře_Říp.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></span></figcaption></figure>
+<figure class="card"><a class="zoom" href="assets/img/foto/11-hora-Rip-z-dalky.jpg" data-cap="Hora Říp z dálky — Digiart1, CC BY-SA 4.0"><img loading="lazy" src="assets/img/foto/11-hora-Rip-z-dalky.jpg" alt="Hora Říp z dálky"></a><figcaption><strong>Hora Říp z dálky</strong><span class="src">Digiart1 · <a href="https://commons.wikimedia.org/wiki/File:Hora_Říp.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></span></figcaption></figure>
+<figure class="card"><a class="zoom" href="assets/img/foto/12-interier-kneziste.jpg" data-cap="Interiér – kněžiště/apsida — Ondřej Žváček, CC BY 4.0"><img loading="lazy" src="assets/img/foto/12-interier-kneziste.jpg" alt="Interiér – kněžiště/apsida"></a><figcaption><strong>Interiér – kněžiště/apsida</strong><span class="src">Ondřej Žváček · <a href="https://commons.wikimedia.org/wiki/File:Kněžiště_rotundy_sv._Jiří_a_sv._Vojtěcha,_Říp.jpg" target="_blank" rel="noopener">CC BY 4.0</a></span></figcaption></figure>
+<figure class="card"><a class="zoom" href="assets/img/foto/13-interier.jpg" data-cap="Interiér – pohled k východu — Ondřej Kořínek, CC BY-SA 4.0"><img loading="lazy" src="assets/img/foto/13-interier.jpg" alt="Interiér – pohled k východu"></a><figcaption><strong>Interiér – pohled k východu</strong><span class="src">Ondřej Kořínek · <a href="https://commons.wikimedia.org/wiki/File:Rotunda_svatého_Jiří_s_horou_Říp_01.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></span></figcaption></figure>
+<figure class="card"><a class="zoom" href="assets/img/foto/14-historicka-fotografie-1960.jpg" data-cap="Historická fotografie, 60. léta 20. stol. — Jana Zemanová, CC BY-SA 4.0"><img loading="lazy" src="assets/img/foto/14-historicka-fotografie-1960.jpg" alt="Historická fotografie, 60. léta 20. stol."></a><figcaption><strong>Historická fotografie, 60. léta 20. stol.</strong><span class="src">Jana Zemanová · <a href="https://commons.wikimedia.org/wiki/File:Říp,_60._léta.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></span></figcaption></figure>
+<figure class="card"><a class="zoom" href="assets/img/foto/15-malba-Liebscher-19stol.jpg" data-cap="Malba rotundy, 19. století — Karel Liebscher, Public domain"><img loading="lazy" src="assets/img/foto/15-malba-Liebscher-19stol.jpg" alt="Malba rotundy, 19. století"></a><figcaption><strong>Malba rotundy, 19. století</strong><span class="src">Karel Liebscher · <a href="https://commons.wikimedia.org/wiki/File:Liebscher,_Karel_-_kostelik_sv._Jiri_na_Ripu.jpg" target="_blank" rel="noopener">Public domain</a></span></figcaption></figure>
+<figure class="card"><a class="zoom" href="assets/img/foto/16-zezadu-sever-apse-nave-vez.jpg" data-cap="Pohled ze severu (zezadu): apsida, loď, věž — PatrikPaprika, CC BY-SA 4.0"><img loading="lazy" src="assets/img/foto/16-zezadu-sever-apse-nave-vez.jpg" alt="Pohled ze severu (zezadu): apsida, loď, věž"></a><figcaption><strong>Pohled ze severu (zezadu): apsida, loď, věž</strong><span class="src">PatrikPaprika · <a href="https://commons.wikimedia.org/wiki/File:Říp,_rotunda_sv._Jiří_(03).jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></span></figcaption></figure>
+<figure class="card"><a class="zoom" href="assets/img/foto/17-sever-dalkovy-pohled-2017.jpg" data-cap="Dálkový pohled ze severu přes koruny stromů — Ajemmirek, CC BY-SA 4.0"><img loading="lazy" src="assets/img/foto/17-sever-dalkovy-pohled-2017.jpg" alt="Dálkový pohled ze severu přes koruny stromů"></a><figcaption><strong>Dálkový pohled ze severu přes koruny stromů</strong><span class="src">Ajemmirek · <a href="https://commons.wikimedia.org/wiki/File:Říp-rotunda_Sv._Jiří_crop.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></span></figcaption></figure>
+<figure class="card"><a class="zoom" href="assets/img/foto/18-sever-dalkovy-pohled-sirsi-2017.jpg" data-cap="Dálkový pohled ze severu, širší záběr — Ajemmirek, CC BY-SA 4.0"><img loading="lazy" src="assets/img/foto/18-sever-dalkovy-pohled-sirsi-2017.jpg" alt="Dálkový pohled ze severu, širší záběr"></a><figcaption><strong>Dálkový pohled ze severu, širší záběr</strong><span class="src">Ajemmirek · <a href="https://commons.wikimedia.org/wiki/File:Říp-rotunda_Sv._Jiří.JPG" target="_blank" rel="noopener">CC BY-SA 4.0</a></span></figcaption></figure>
+    </div>
+
+    <h3>Plány a historické vyobrazení <span class="count">13</span></h3>
+    <p class="hint">Převzato z odborné literatury (Nováček 2011 in Gojda–Trefný, <em>Archeologie krajiny pod Řípem</em>; Grueber 1871; Mühlstein 1824; Vaňek 1865; Mánes 1864; Poche, <em>Umělecké památky Čech</em>) – citováno jako odborná literatura.</p>
+    <div class="grid3 wide">
+<figure class="card wide"><a class="zoom" href="assets/img/plany/01-pudorys-rotundy-UPCh.jpg" data-cap="Půdorys rotundy (loď, apsida, západní věž, vstup, okna) s měřítkem 0–5 m"><img loading="lazy" src="assets/img/plany/01-pudorys-rotundy-UPCh.jpg" alt="Půdorys rotundy (loď, apsida, západní věž, vstup, okna) s měřítkem 0–5 m"></a><figcaption><strong>Půdorys rotundy (loď, apsida, západní věž, vstup, okna) s měřítkem 0–5 m</strong><span class="src">Umělecké památky Čech (ed. E. Poche), Academia, Praha 1977–1982, heslo Mnetěš; repro medievalheritage.eu</span></figcaption></figure>
+<figure class="card wide"><a class="zoom" href="assets/img/plany/02-pudorys-s-pozdejsimi-pristavbami-Novacek.jpg" data-cap="Půdorys rotundy včetně zaniklých pozdněstředověkých přístavků (8 – kaple, 9 – poustevna)"><img loading="lazy" src="assets/img/plany/02-pudorys-s-pozdejsimi-pristavbami-Novacek.jpg" alt="Půdorys rotundy včetně zaniklých pozdněstředověkých přístavků (8 – kaple, 9 – poustevna)"></a><figcaption><strong>Půdorys rotundy včetně zaniklých pozdněstředověkých přístavků (8 – kaple, 9 – poustevna)</strong><span class="src">K. Nováček; repro medievalheritage.eu</span></figcaption></figure>
+<figure class="card wide"><a class="zoom" href="assets/img/plany/03-pricny-rez-Novacek.jpg" data-cap="Podélný řez rotundou (osa Z–V) s kótami 0/5/10 m a měřítkem – hlavní podklad pro výšky a tvary"><img loading="lazy" src="assets/img/plany/03-pricny-rez-Novacek.jpg" alt="Podélný řez rotundou (osa Z–V) s kótami 0/5/10 m a měřítkem – hlavní podklad pro výšky a tvary"></a><figcaption><strong>Podélný řez rotundou (osa Z–V) s kótami 0/5/10 m a měřítkem – hlavní podklad pro výšky a tvary</strong><span class="src">K. Nováček 2011, obr. 8.5 (převzato); repro medievalheritage.eu</span></figcaption></figure>
+<figure class="card wide"><a class="zoom" href="assets/img/plany/04-vyobrazeni-1824-Muhlstein.jpg" data-cap="Historické vyobrazení rotundy od jihu, 1824"><img loading="lazy" src="assets/img/plany/04-vyobrazeni-1824-Muhlstein.jpg" alt="Historické vyobrazení rotundy od jihu, 1824"></a><figcaption><strong>Historické vyobrazení rotundy od jihu, 1824</strong><span class="src">L. Mühlstein 1824; repro medievalheritage.eu</span></figcaption></figure>
+<figure class="card wide"><a class="zoom" href="assets/img/plany/05-pudorys-dve-urovne-Novacek-2011.jpg" data-cap="Půdorysy: (a) úroveň pod kupolí lodi, (b) detail vstupu z věže na emporu, (c) řez cca 1 m nad terénem + rekonstrukce zaniklých přístavků"><img loading="lazy" src="assets/img/plany/05-pudorys-dve-urovne-Novacek-2011.jpg" alt="Půdorysy: (a) úroveň pod kupolí lodi, (b) detail vstupu z věže na emporu, (c) řez cca 1 m nad terénem + rekonstrukce zaniklých přístavků"></a><figcaption><strong>Půdorysy: (a) úroveň pod kupolí lodi, (b) detail vstupu z věže na emporu, (c) řez cca 1 m nad terénem + rekonstrukce zaniklých přístavků</strong><span class="src">K. Nováček 2011, obr. 8.4 (in Gojda–Trefný, Archeologie krajiny pod Řípem)</span></figcaption></figure>
+<figure class="card wide"><a class="zoom" href="assets/img/plany/06-podelny-rez-Novacek-2011.jpg" data-cap="Stejný podélný řez v knižním otisku (menší, čistší linky)"><img loading="lazy" src="assets/img/plany/06-podelny-rez-Novacek-2011.jpg" alt="Stejný podélný řez v knižním otisku (menší, čistší linky)"></a><figcaption><strong>Stejný podélný řez v knižním otisku (menší, čistší linky)</strong><span class="src">K. Nováček 2011, obr. 8.5 (in Gojda–Trefný 2011)</span></figcaption></figure>
+<figure class="card wide"><a class="zoom" href="assets/img/plany/07-Muhlstein-1824-zamereni-pohled.jpg" data-cap="Mühlsteinovo zaměření z r. 1824 – pohled od jihu se starými přístavky a půdorys"><img loading="lazy" src="assets/img/plany/07-Muhlstein-1824-zamereni-pohled.jpg" alt="Mühlsteinovo zaměření z r. 1824 – pohled od jihu se starými přístavky a půdorys"></a><figcaption><strong>Mühlsteinovo zaměření z r. 1824 – pohled od jihu se starými přístavky a půdorys</strong><span class="src">L. Mühlstein 1824, obr. 8.3 in Nováček 2011</span></figcaption></figure>
+<figure class="card wide"><a class="zoom" href="assets/img/plany/08-Vanek-1865-pohled-od-severu.jpg" data-cap="Pohled od severu r. 1865 (před rekonstrukcí 1869–81)"><img loading="lazy" src="assets/img/plany/08-Vanek-1865-pohled-od-severu.jpg" alt="Pohled od severu r. 1865 (před rekonstrukcí 1869–81)"></a><figcaption><strong>Pohled od severu r. 1865 (před rekonstrukcí 1869–81)</strong><span class="src">F. Vaňek 1865, obr. 8.8 in Nováček 2011</span></figcaption></figure>
+<figure class="card wide"><a class="zoom" href="assets/img/plany/09-Grueber-1871-Grundriss-pudorys.jpg" data-cap="Historický půdorys (stav před r. 1871)"><img loading="lazy" src="assets/img/plany/09-Grueber-1871-Grundriss-pudorys.jpg" alt="Historický půdorys (stav před r. 1871)"></a><figcaption><strong>Historický půdorys (stav před r. 1871)</strong><span class="src">B. Grueber 1871, Fig. 188 (Die Kunst des Mittelalters in Böhmen, I. Theil, s. 66–67)</span></figcaption></figure>
+<figure class="card wide"><a class="zoom" href="assets/img/plany/10-Grueber-1871-Laengenschnitt-rez.jpg" data-cap="Druhý, historický podélný řez – stav před přestavbou 1870–81"><img loading="lazy" src="assets/img/plany/10-Grueber-1871-Laengenschnitt-rez.jpg" alt="Druhý, historický podélný řez – stav před přestavbou 1870–81"></a><figcaption><strong>Druhý, historický podélný řez – stav před přestavbou 1870–81</strong><span class="src">B. Grueber 1871, Fig. 189</span></figcaption></figure>
+<figure class="card wide"><a class="zoom" href="assets/img/plany/11-Grueber-1871-Nordansicht-od-severu.jpg" data-cap="Historický pohled od severu"><img loading="lazy" src="assets/img/plany/11-Grueber-1871-Nordansicht-od-severu.jpg" alt="Historický pohled od severu"></a><figcaption><strong>Historický pohled od severu</strong><span class="src">B. Grueber 1871, Fig. 190</span></figcaption></figure>
+<figure class="card wide"><a class="zoom" href="assets/img/plany/12-Manes-pohled-od-JZ-1864.jpg" data-cap="Mánesova kresba od jihozápadu (~1864, ještě se starými přístavky)"><img loading="lazy" src="assets/img/plany/12-Manes-pohled-od-JZ-1864.jpg" alt="Mánesova kresba od jihozápadu (~1864, ještě se starými přístavky)"></a><figcaption><strong>Mánesova kresba od jihozápadu (~1864, ještě se starými přístavky)</strong><span class="src">J. Mánes, obr. 8.6 in Nováček 2011</span></figcaption></figure>
+<figure class="card wide"><a class="zoom" href="assets/img/plany/13-Manes-interier-1864.jpg" data-cap="Mánesova kresba interiéru (jižní hrana vítězného oblouku)"><img loading="lazy" src="assets/img/plany/13-Manes-interier-1864.jpg" alt="Mánesova kresba interiéru (jižní hrana vítězného oblouku)"></a><figcaption><strong>Mánesova kresba interiéru (jižní hrana vítězného oblouku)</strong><span class="src">J. Mánes, obr. 8.7 in Nováček 2011</span></figcaption></figure>
+    </div>
+
+    <h3>Mapové podklady <span class="count">4</span></h3>
+    <p class="hint">© ČÚZK – Český úřad zeměměřický a katastrální (Ortofoto ČR, katastrální mapa, ZABAGED® – vrstevnice), stav dat 2026.</p>
+    <div class="grid2">
+<figure class="card wide"><a class="zoom" href="assets/img/mapy/01-ortofoto-siroke-okoli.jpg" data-cap="Ortofoto širšího okolí (cca 2,0 × 1,5 km) – tvar kopce, cesty, okolní pole a les"><img loading="lazy" src="assets/img/mapy/01-ortofoto-siroke-okoli.jpg" alt="Ortofoto širšího okolí (cca 2,0 × 1,5 km) – tvar kopce, cesty, okolní pole a les"></a><figcaption><strong>Ortofoto širšího okolí (cca 2,0 × 1,5 km) – tvar kopce, cesty, okolní pole a les</strong><span class="src">ČÚZK, Ortofoto ČR (WMS), stav dat 2026</span></figcaption></figure>
+<figure class="card wide"><a class="zoom" href="assets/img/mapy/02-ortofoto-detail-rotundy.jpg" data-cap="Ortofoto detailu (cca 240 × 180 m) – rotunda, Boumova chata, cesty"><img loading="lazy" src="assets/img/mapy/02-ortofoto-detail-rotundy.jpg" alt="Ortofoto detailu (cca 240 × 180 m) – rotunda, Boumova chata, cesty"></a><figcaption><strong>Ortofoto detailu (cca 240 × 180 m) – rotunda, Boumova chata, cesty</strong><span class="src">ČÚZK, Ortofoto ČR (WMS), stav dat 2026</span></figcaption></figure>
+<figure class="card wide"><a class="zoom" href="assets/img/mapy/03-katastralni-mapa-detail.jpg" data-cap="Katastrální mapa – hranice pozemků, budova rotundy (č. 92), okolní les"><img loading="lazy" src="assets/img/mapy/03-katastralni-mapa-detail.jpg" alt="Katastrální mapa – hranice pozemků, budova rotundy (č. 92), okolní les"></a><figcaption><strong>Katastrální mapa – hranice pozemků, budova rotundy (č. 92), okolní les</strong><span class="src">ČÚZK, katastrální mapa (WMS), stav dat 2026</span></figcaption></figure>
+<figure class="card wide"><a class="zoom" href="assets/img/mapy/04-vrstevnice-okoli.jpg" data-cap="Vrstevnice ZABAGED pro širší okolí – podklad pro terén"><img loading="lazy" src="assets/img/mapy/04-vrstevnice-okoli.jpg" alt="Vrstevnice ZABAGED pro širší okolí – podklad pro terén"></a><figcaption><strong>Vrstevnice ZABAGED pro širší okolí – podklad pro terén</strong><span class="src">ČÚZK, ZABAGED® – výškopis (vrstevnice), stav dat 2026</span></figcaption></figure>
+    </div>
+
+    <h3>Referenční 3D snímky (3DČesko.cz) <span class="count">5</span></h3>
+    <p class="hint">Fotogrammetrický model rotundy na 3DČesko.cz (dnes nedostupný; snímky z archivu Internet Archive) sloužil pouze pro vizuální kontrolu tvarů střech, oken a proporcí – geometrie nebyla převzata.</p>
+    <div class="grid3">
+<figure class="card"><a class="zoom" href="assets/img/ref/model-pohled-01.jpg" data-cap="Fotogrammetrický model rotundy (3DČesko.cz) – pohled od jihu"><img loading="lazy" src="assets/img/ref/model-pohled-01.jpg" alt="Fotogrammetrický model rotundy (3DČesko.cz) – pohled od jihu"></a><figcaption><strong>Fotogrammetrický model rotundy (3DČesko.cz) – pohled od jihu</strong><span class="src">3DČesko.cz (archiv Internet Archive)</span></figcaption></figure>
+<figure class="card"><a class="zoom" href="assets/img/ref/model-pohled-02.jpg" data-cap="Fotogrammetrický model rotundy – druhý pohled"><img loading="lazy" src="assets/img/ref/model-pohled-02.jpg" alt="Fotogrammetrický model rotundy – druhý pohled"></a><figcaption><strong>Fotogrammetrický model rotundy – druhý pohled</strong><span class="src">3DČesko.cz (archiv Internet Archive)</span></figcaption></figure>
+<figure class="card"><a class="zoom" href="assets/img/ref/model-pohled-03-shora.jpg" data-cap="Fotogrammetrický model z výšky – tvar střech a okolí"><img loading="lazy" src="assets/img/ref/model-pohled-03-shora.jpg" alt="Fotogrammetrický model z výšky – tvar střech a okolí"></a><figcaption><strong>Fotogrammetrický model z výšky – tvar střech a okolí</strong><span class="src">3DČesko.cz (archiv Internet Archive)</span></figcaption></figure>
+<figure class="card"><a class="zoom" href="assets/img/ref/360-interier-nahled.jpg" data-cap="Náhled 360° fotografie interiéru"><img loading="lazy" src="assets/img/ref/360-interier-nahled.jpg" alt="Náhled 360° fotografie interiéru"></a><figcaption><strong>Náhled 360° fotografie interiéru</strong><span class="src">3DČesko.cz (archiv Internet Archive)</span></figcaption></figure>
+<figure class="card"><a class="zoom" href="assets/img/ref/360-okoli-nahled.jpg" data-cap="Náhled 360° fotografie okolí z výšky"><img loading="lazy" src="assets/img/ref/360-okoli-nahled.jpg" alt="Náhled 360° fotografie okolí z výšky"></a><figcaption><strong>Náhled 360° fotografie okolí z výšky</strong><span class="src">3DČesko.cz (archiv Internet Archive)</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ZDROJE ================= -->
+<section id="zdroje" class="section">
+  <div class="wrap">
+    <h2>Zdroje, data a licence</h2>
+    <div class="cols">
+      <div>
+        <h3>Data a software</h3>
+        <ul class="list">
+          <li><strong>Terén:</strong> DMR 5G (digitální model reliéfu 5. generace), © ČÚZK – Český úřad zeměměřický a katastrální, 2026.</li>
+          <li><strong>Ortofoto:</strong> Ortofoto ČR, © ČÚZK, 2026 (textura 4096² na scénu 1300 × 1300 m).</li>
+          <li><strong>Budovy a cesty:</strong> ZABAGED® (budovy, silnice, cesty), © ČÚZK; Boumova chata jako zjednodušený blok.</li>
+          <li><strong>Vegetace:</strong> ZABAGED® – lesní půda, stromy, křoviny, sady (data ze cvičení 10); 28 978 stromů (27 132 listnatých, 1 846 jehličnatých) jako instancované low-poly modely.</li>
+          <li><strong>Model rotundy:</strong> vlastní model v SketchUp 2026 (skupiny a komponenty: zdivo, římsy, střechy, okna, portál, dveře, sdružená okna věže, kříž) podle plánů a fotografií.</li>
+          <li><strong>Webová aplikace:</strong> HTML/CSS/JS, <a href="https://modelviewer.dev/" target="_blank" rel="noopener">Google &lt;model-viewer&gt;</a> 4.4.0 (Apache-2.0), vlastní skripty v Pythonu (numpy, Pillow, shapely) pro terén, stromy, GLB a textury.</li>
+          <li><strong>Osvětlení scény:</strong> HDRI <em>Kloofendal 48d Partly Cloudy (Pure Sky)</em>, Poly Haven, CC0.</li>
+          <li><strong>Textury rotundy:</strong> vlastní procedurální textury (omítka, šindel, kov, kámen, sklo, okenice, zlacení, dřevo) – soubory i generátor v repozitáři.</li>
+        </ul>
+        <h3>Externí zdroje a citace</h3>
+        <ul class="list">
+          <li>Národní památkový ústav – <a href="https://www.pamatkovykatalog.cz/hora-rip-s-rotundou-sv-jiri-15336992" target="_blank" rel="noopener">Památkový katalog: hora Říp s rotundou sv. Jiří</a>.</li>
+          <li><a href="https://rotundarip.cz/" target="_blank" rel="noopener">rotundarip.cz</a> – oficiální web rotundy (historie, praktické informace).</li>
+          <li>Gojda, M. – Trefný, M. a kol. (2011): <em>Archeologie krajiny pod Řípem</em>, Plzeň; kap. 8: K. Nováček, <em>Říp a jeho kostel</em>, s. 127–142.</li>
+          <li>Grueber, B. (1871): <em>Die Kunst des Mittelalters in Böhmen</em>, I. Theil, Wien, s. 66–67, Fig. 188–192.</li>
+          <li>Poche, E. (ed.): <em>Umělecké památky Čech</em>, Academia, Praha 1977–1982, heslo Mnetěš.</li>
+          <li>3DČesko.cz – <em>Rotunda sv. Jiří na Řípu</em> (archiv Internet Archive; referenční snímky).</li>
+          <li>Fotografie: Wikimedia Commons (autoři a licence viz sekce <a href="#podklady">Podklady</a>).</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Ke stažení (zdrojové soubory)</h3>
+        <ul class="dl">
+          <li><a href="source/skp/rip-rotunda.skp" download>rip-rotunda.skp</a><span>model ve SketchUpu (11 MB, včetně terénu a okolí)</span></li>
+          <li><a href="assets/model/scena_web.glb" download>scena_web.glb</a><span>webová scéna: terén + ortofoto + chata + 28 978 stromů + rotunda (11,3 MB)</span></li>
+          <li><a href="assets/model/rotunda.glb" download>rotunda.glb</a><span>samotná rotunda v čistém glTF (1,9 MB, počátek ve středu lodi, apsida +X)</span></li>
+          <li><a href="source/glb/rip-rotunda-original-sketchup-export.glb">rip-rotunda-original-sketchup-export.glb</a><span>původní export ze SketchUpu</span></li>
+          <li><a href="source/textures/">textury</a> · <a href="source/scripts/">skripty</a> · <a href="source/podklady-rip/README.md">podklady (index)</a></li>
+          <li><a href="https://github.com/polucifier/ydpd-radchenko" target="_blank" rel="noopener">GitHub repozitář projektu</a><span>zdrojové soubory, skripty, podklady</span></li>
+        </ul>
+        <h3>Metodika ve zkratce</h3>
+        <ul class="list">
+          <li>Rozměry a tvary: řez 03 (Nováček 2011) kalibrovaný podle kót 0/5/10 m; průřezové rozměry ověřeny na fotografiích (08, 01, 04).</li>
+          <li>Střechy: křivky převzaty z historického řezu Gruebera (1871) a přizpůsobeny výškám podle řezu 03.</li>
+          <li>Okna, portál a sdružená okna věže: odměřeno z fotografií a půdorysu 01; adjustace na reálné proporce.</li>
+          <li>Terén: 5m mřížka DMR 5G, ortofoto 4096 px; rotunda usazena na úroveň 460,5968 m (střed stopy), základové sokly kryjí spád terénu.</li>
+          <li>GLB: rotunda (19 tis. trojúhelníků) + terén (135 tis.) + stromy (instancing, 4 draw callů) – celkem ~155 tis. trojúhelníků ve webové scéně.</li>
+        </ul>
+        <h3>Poznámky k přesnosti</h3>
+        <ul class="list">
+          <li>Model je zjednodušená vizualizace pro web (LOD); detaily jako spáry zdiva, přesné profily ostění nebo kované prvky dveří jsou stylizované.</li>
+          <li>Historické prameny se v detailech rozcházejí (zejména kresba oken v řezu 03 vs. fotografie); upřednostněny byly fotografie současného stavu.</li>
+          <li>Fotografie z Wikimedia Commons jsou užity v souladu s jejich licencemi; plány jsou citovány jako odborná literatura.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Rotunda sv. Jiří a sv. Vojtěcha na Řípu</strong> · semestrální práce 155YDPD – Vizualizace a distribuce prostorových dat · ČVUT FSv, Katedra geomatiky · 2026</p>
+    <p class="fine">Data © ČÚZK · Fotografie Wikimedia Commons (autoři uvedeni u jednotlivých snímků) · Plány citovány z odborné literatury · 3DČesko.cz (archiv) · HDRI Poly Haven (CC0)</p>
+  </div>
+</footer>
+
+<div id="lightbox" class="lightbox" aria-hidden="true">
+  <button class="lb-close" aria-label="Zavřít">×</button>
+  <figure><img id="lb-img" src="" alt=""><figcaption id="lb-cap"></figcaption></figure>
+</div>
+
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>

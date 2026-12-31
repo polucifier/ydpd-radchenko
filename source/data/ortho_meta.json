@@ -1,0 +1,9 @@
+{
+ "lon_min": 14.280176404406884,
+ "lon_max": 14.298879701170318,
+ "lat_min": 50.38047872117513,
+ "lat_max": 50.392435227747846,
+ "size_4096": 4096,
+ "size_2048": 2048,
+ "note": "bbox EPSG:4326, linearni v lon/lat (plate carree); obrazek ctvercovy (jen jine rozliseni)"
+}
