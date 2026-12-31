@@ -181,3 +181,13 @@ footer a{color:#e6c77f}
 .psv-panel .psv-panel-content h4{color:#2c2823 !important}
 .psv-panel .psv-panel-content figcaption{color:#6b6258 !important}
 .psv-panel-close-button, .psv-panel__close-button{filter:none !important}
+
+/* mobile layout fixes: stacked model switch, compact nav */
+@media (max-width:640px){
+  #nav .nav-in{gap:0}
+  #nav a{flex:1 1 auto;text-align:center;padding:12px 4px;font-size:.82rem}
+  .viewer-bar{gap:10px}
+  .viewer-bar .seg{display:flex;flex-direction:column;width:100%;border-radius:16px;gap:2px}
+  .seg-btn{width:100%;padding:9px 12px;font-size:.9rem;border-radius:12px}
+  .viewer-bar .switch{padding:2px 0}
+}

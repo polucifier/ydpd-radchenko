@@ -61,7 +61,7 @@
         <model-viewer id="mv-scene" src="assets/model/scena_web.glb" alt="3D model rotundy na Řípu s terénem a okolím"
           camera-controls touch-action="pan-y" interaction-prompt="none"
           camera-orbit="0deg 64deg 50m" camera-target="0m 463.5m 0m" field-of-view="38deg"
-          min-camera-orbit="auto auto 3m" max-camera-orbit="auto auto 2500m"
+          disable-pan min-camera-orbit="auto 10deg 3m" max-camera-orbit="auto 85deg 2500m"
           min-field-of-view="12deg" max-field-of-view="60deg"
           environment-image="assets/vendor/sky_1k.hdr" tone-mapping="aces" exposure="0.95"
           shadow-intensity="0" loading="eager" reveal="auto"
@@ -74,9 +74,9 @@
         <div class="cam-btns" id="cams-scene">
           <button data-target="0m 463.5m 0m" data-orbit="0deg 64deg 50m" data-fov="38deg">Rotunda od jihu</button>
           <button data-target="0m 463.5m 0m" data-orbit="6deg 71deg 62m" data-fov="36deg">Ptačí perspektiva</button>
-          <button data-target="0m 385m 0m" data-orbit="25deg 62deg 780m" data-fov="40deg">Celý vrch Říp</button>
-          <button data-target="-36m 456m 98m" data-orbit="-15deg 62deg 95m" data-fov="40deg">Boumova chata</button>
-          <button data-target="0m 340m 0m" data-orbit="-40deg 55deg 1500m" data-fov="42deg">Široké okolí</button>
+          <button data-target="0m 461m 0m" data-orbit="25deg 62deg 780m" data-fov="40deg">Celý vrch Říp</button>
+          <button data-target="-36m 459m 98m" data-orbit="-15deg 62deg 95m" data-fov="40deg">Boumova chata</button>
+          <button data-target="0m 461m 0m" data-orbit="-40deg 55deg 1500m" data-fov="42deg">Široké okolí</button>
         </div>
       </div>
 
@@ -84,7 +84,7 @@
         <model-viewer id="mv-detail" src="assets/model/rotunda.glb" alt="Detailní 3D model rotundy sv. Jiří na Řípu"
           camera-controls touch-action="pan-y" interaction-prompt="none"
           camera-orbit="30deg 68deg 34m" camera-target="0m 8m 0m" field-of-view="38deg"
-          min-camera-orbit="auto auto 1m" max-camera-orbit="auto auto 200m"
+          disable-pan min-camera-orbit="auto 10deg 1m" max-camera-orbit="auto 88deg 200m"
           min-field-of-view="12deg" max-field-of-view="60deg"
           environment-image="assets/vendor/sky_1k.hdr" skybox-image="assets/vendor/sky_1k.hdr" skybox-height="8m"
           tone-mapping="aces" exposure="1.0" shadow-intensity="0"
