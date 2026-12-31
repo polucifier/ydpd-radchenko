@@ -76,7 +76,7 @@ def roof_uv(wp, uv, k):
 
 # ---------- bake rotunda ----------
 BASE=460.5968
-jsR,binR=load_glb('/home/rhea/Downloads/ydpd-projekt/projekt-rip/output/rip-rotunda.glb')
+jsR,binR=load_glb('/home/rhea/Downloads/ydpd-projekt/projekt-rip/output/rip-rotunda-v2.glb')
 world={}
 def walk(i,P):
     M=P@trs(jsR['nodes'][i]); world[i]=M
@@ -99,6 +99,21 @@ for ni,n in enumerate(jsR['nodes']):
         mname = (jsR['materials'][mat].get('name') or '').lower()
         if 'sindel' in mname or 'strech' in mname or 'roof' in mname:
             uv = roof_uv(wp, uv, roof_axis(wp))
+        # smooth radial normals for the tower outer wall (SU export has tilted normals on wall facets around the windows -> visible vertical shadow bands)
+        dxw = wp[:,0] + 5.51; dzw = wp[:,2] + 0.215; rhow = np.hypot(dxw, dzw)
+        onwall = (rhow > 2.55) & (rhow < 2.60) & ((wp[:,1] - BASE) > -0.05) & ((wp[:,1] - BASE) < 13.10)
+        if onwall.sum() > 3:
+            tri_ok = onwall[idx].all(axis=1)
+            if tri_ok.any():
+                tri = wp[idx[tri_ok]]
+                tn = np.cross(tri[:,1] - tri[:,0], tri[:,2] - tri[:,0])
+                tn /= np.maximum(np.linalg.norm(tn, axis=1, keepdims=True), 1e-12)
+                walltri = np.abs(tn[:,1]) < 0.6           # vertical wall facets only (not ring/sill faces)
+                if walltri.any():
+                    vids = np.unique(idx[tri_ok][walltri].ravel())
+                    wn[vids,0] = dxw[vids] / np.maximum(rhow[vids], 1e-9)
+                    wn[vids,1] = 0.0
+                    wn[vids,2] = dzw[vids] / np.maximum(rhow[vids], 1e-9)
         wp[:,1]-=BASE          # base at y=0
         bymat.setdefault(mat,[]).append((wp,wn,uv,idx))
 
@@ -141,6 +156,20 @@ def get_tex(tex_idx):
     tex_cache[tex_idx]=len(js0['textures'])-1
     return tex_cache[tex_idx]
 
+# web roof uses the original procedural shingle texture 03-sindel.jpg (v1) with analytic circular UVs;
+# the SKP keeps sindel-v2, the web overrides it
+ROOF_V1 = '/home/rhea/Downloads/ydpd-projekt/projekt-rip/textures/03-sindel.jpg'
+_v1_tex = None
+def get_tex_v1():
+    global _v1_tex
+    if _v1_tex is not None: return _v1_tex
+    data = open(ROOF_V1, 'rb').read()
+    v = add_view(data)
+    js0['images'].append({'bufferView': v, 'mimeType': 'image/jpeg', 'name': 'sindel_v1'})
+    js0['textures'].append({'sampler': REP_SAMPLER, 'source': len(js0['images'])-1})
+    _v1_tex = len(js0['textures'])-1
+    return _v1_tex
+
 rotunda_prims=[]; rot_tris=0
 for mat in sorted(bymat):
     rm=jsR['materials'][mat]; name=rm['name']
@@ -150,7 +179,11 @@ for mat in sorted(bymat):
     if nm.startswith('kriz'): metallic, rough = 0.75, 0.38
     elif nm.startswith('sklo'): metallic, rough = 0.0, 0.25
     elif nm.startswith('dvere'): metallic, rough = 0.35, 0.55
-    m={'name':'r_'+name,'pbrMetallicRoughness':{'baseColorTexture':{'index':get_tex(texidx)},'metallicFactor':metallic,'roughnessFactor':rough},'doubleSided':True}
+    if 'sindel' in nm:
+        ti = get_tex_v1(); outname = 'r_sindel'
+    else:
+        ti = get_tex(texidx); outname = 'r_'+name
+    m={'name':outname,'pbrMetallicRoughness':{'baseColorTexture':{'index':ti},'metallicFactor':metallic,'roughnessFactor':rough},'doubleSided':True}
     js0['materials'].append(m); mi=len(js0['materials'])-1
     P=[];N=[];U=[];I=[];off=0
     for wp,wn,uv,idx in bymat[mat]:

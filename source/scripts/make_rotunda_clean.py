@@ -27,15 +27,27 @@ def get_tex(tex_idx):
     js['images'].append({'bufferView':v,'mimeType':im['mimeType'],'name':'tex%d'%src})
     js['textures'].append({'sampler':0,'source':len(js['images'])-1})
     tex_cache[tex_idx]=len(js['textures'])-1; return tex_cache[tex_idx]
+ROOF_V1='/home/rhea/Downloads/ydpd-projekt/projekt-rip/textures/03-sindel.jpg'
+_v1te=[None]
+def get_tex_v1():
+    if _v1te[0] is not None: return _v1te[0]
+    data=open(ROOF_V1,'rb').read(); v=add_view(data)
+    js['images'].append({'bufferView':v,'mimeType':'image/jpeg','name':'sindel_v1'})
+    js['textures'].append({'sampler':0,'source':len(js['images'])-1})
+    _v1te[0]=len(js['textures'])-1; return _v1te[0]
 prims=[]; meshnodes=[]; tris=0
 for k,mat in enumerate(sorted(bymat)):
     rm=jsR['materials'][mat]; name=rm['name']
     texidx=rm['pbrMetallicRoughness']['baseColorTexture']['index']
     nm=name.lower(); metallic,rough=0.0,0.9
     if nm.startswith('kriz'): metallic,rough=0.75,0.38
-    elif nm.startswith('sklo'): metallic,rough=0.0,0.25
+    elif nm.startswith('sklo'): metallic,rough=0.0,1.0
     elif nm.startswith('dvere'): metallic,rough=0.35,0.55
-    js['materials'].append({'name':name,'pbrMetallicRoughness':{'baseColorTexture':{'index':get_tex(texidx)},'metallicFactor':metallic,'roughnessFactor':rough},'doubleSided':True})
+    if 'sindel' in nm:
+        ti=get_tex_v1(); outname='sindel'
+    else:
+        ti=get_tex(texidx); outname=name
+    js['materials'].append({'name':outname,'pbrMetallicRoughness':{'baseColorTexture':{'index':ti},'metallicFactor':metallic,'roughnessFactor':rough},'doubleSided':True})
     mi=len(js['materials'])-1
     P=[];N=[];U=[];I=[];off=0
     for wp,wn,uv,idx in bymat[mat]:

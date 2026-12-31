@@ -42,7 +42,7 @@ const POI = {
   strechy: {
     pt: [0.0, 468.3, 0.0], label: 'Střechy',
     html: `<h4>Střechy a krytina</h4>
-      <p>Úzké, mírně vypuklé střechy – šindelová krytina v pravidelných řadách. Křivky střech byly převzaty z historického řezu B. Gruebera (1871), výšky (stoupání apsida 1,83 m, loď 3,12 m, věž 1,32 m) z řezu 03. Na modelu je použita textura dřevěného šindele (ambientCG WoodSiding012, CC0).</p>
+      <p>Úzké, mírně vypuklé střechy – šindelová krytina v pravidelných řadách. Křivky střech byly převzaty z historického řezu B. Gruebera (1871), výšky (stoupání apsida 1,83 m, loď 3,12 m, věž 1,32 m) z řezu 03. Šindel je na všech třech střechách mapován po soustředných kruzích kolem osy (řady rovnoběžné s římsou, dlaždice 0,96 m), takže se textura na kuželové střeše netrhá.</p>
       <figure><img loading="lazy" src="assets/img/foto/15-malba-Liebscher-19stol.jpg" alt="Malba rotundy K. Liebschera"><figcaption>Karel Liebscher – malba rotundy, 19. století (public domain), Wikimedia Commons</figcaption></figure>`,
   },
   chata: {
