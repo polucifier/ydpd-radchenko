@@ -43,6 +43,37 @@ def trs(n):
         T=np.eye(4); T[:3,3]=n['translation']; M=T@M
     return M
 
+
+# ---------- analytic circular (concentric rings) roof UVs ----------
+ROOF_TILE = 0.96  # metres per repeat: texture 03-sindel.jpg has 6 courses per tile -> 0.16 m course
+_roof_axes = [(0.0, 0.0), (4.145, 0.015), (-5.51, -0.215)]  # nave, apse, tower (x, z)
+def roof_axis(wp):
+    """Pick which conical roof a primitive belongs to from its position."""
+    yr = wp[:,1] - BASE
+    if yr.max() > 12.5: return 2          # tower roof (rim 13.32, apex 14.64)
+    if wp[:,0].mean() > 2.0: return 1     # apse roof (x 1.23..7.06)
+    return 0                              # nave roof
+def roof_uv(wp, uv, k):
+    """Re-project UVs: U = azimuth (integer repeats around), V = slant arc length from rim (parabolic profile fit, flipped so course shadows sit at lower edge)."""
+    ax, az = _roof_axes[k]
+    p = wp.copy(); out = uv.copy()
+    dx = p[:,0]-ax; dz = p[:,2]-az; rho = np.hypot(dx,dz); y = p[:,1]
+    R_eff = np.percentile(rho, 99.5)
+    rim_sel = rho > 0.95*R_eff
+    y_rim = np.median(y[rim_sel]) if rim_sel.any() else y.min()
+    H_eff = max(float(y.max() - y_rim), 0.2)
+    t = np.clip(rho / R_eff, 0.0, 1.0)
+    c = 2.0 * H_eff / R_eff
+    def F(u):
+        cu = c*u
+        return 0.5*(u*np.sqrt(1.0+cu*cu) + np.arcsinh(cu)/c)
+    s = R_eff * (F(1.0) - F(t))                      # meridian arc length from rim (m)
+    phi = np.arctan2(dz, dx)
+    N = max(1, int(round(2*np.pi*R_eff / ROOF_TILE)))
+    out[:,0] = (phi/(2*np.pi) + 0.5) * N
+    out[:,1] = 1.0 - s / ROOF_TILE
+    return out
+
 # ---------- bake rotunda ----------
 BASE=460.5968
 jsR,binR=load_glb('/home/rhea/Downloads/ydpd-projekt/projekt-rip/output/rip-rotunda.glb')
@@ -63,9 +94,12 @@ for ni,n in enumerate(jsR['nodes']):
         wp=(R3@pos.T).T+M[:3,3]; wn=(NM@nrm.T).T
         ln=np.linalg.norm(wn,axis=1,keepdims=True); ln[ln==0]=1; wn/=ln
         if det<0: idx=idx[:,::-1]
-        wp[:,1]-=BASE          # base at y=0
         mat=p.get('material')
         if mat is None: continue   # cap discs without material (hidden) - skip
+        mname = (jsR['materials'][mat].get('name') or '').lower()
+        if 'sindel' in mname or 'strech' in mname or 'roof' in mname:
+            uv = roof_uv(wp, uv, roof_axis(wp))
+        wp[:,1]-=BASE          # base at y=0
         bymat.setdefault(mat,[]).append((wp,wn,uv,idx))
 
 # ---------- open base scene ----------
