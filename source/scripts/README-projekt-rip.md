@@ -1,19 +1,19 @@
 # Terén, okolí a vegetace – 155YDPD
 
-Data a skripty pro terén a okolí rotundy na Řípu: terén 1300 × 1300 m, ortofoto, Boumova chata, cesty a 28 978 stromů.
+Data a skripty pro terén a okolí rotundy na Řípu: terén 1300 × 1300 m, ortofoto, Boumova chata, cesty a 28 025 stromů.
 
 ## Výstupy
 
 | Soubor | Obsah |
 |---|---|
-| `teren_skp.glb` | LOD pro SketchUp: terén 8m mřížka (52 488 tris, ortofoto 2048²), chata, 2 904 zjednodušených stromů |
-| `scena_web_teren.glb` | webová scéna bez rotundy: terén 5m mřížka (135 200 tris, ortofoto 4096²), chata, 28 978 stromů jako GPU instance (`EXT_mesh_gpu_instancing`) |
+| `teren_skp.glb` | LOD pro SketchUp: terén 8m mřížka (52 488 tris, ortofoto 2048²), chata, 2 535 zjednodušených stromů |
+| `scena_web_teren.glb` | webová scéna bez rotundy: terén 5m mřížka (135 200 tris, ortofoto 4096²), chata, 28 025 stromů jako GPU instance (`EXT_mesh_gpu_instancing`) |
 
 ## Data a parametry
 
 - **Souřadnice:** střed = centroid půdorysu rotundy, S-JTSK (EPSG:5514) X = −747 555,3 / Y = −1 008 783,0; WGS-84 50,386457 N / 14,289528 E; výška 460,60 m n. m. Lokální souřadnice glTF: X = východ, Y = výška, Z = −sever. Scéna je čtverec 1300 × 1300 m.
 - **Terén:** DMR 5G (© ČÚZK, 1 m/px), mřížky 5 m (web) a 8 m (SketchUp LOD); Ortofoto ČR (© ČÚZK) 4096² a 2048².
-- **Vegetace (ZABAGED®):** les 1 strom / 30 m², v okruhu 100 m 1 / 15 m²; celkem 28 978 stromů (27 132 listnatých, 1 846 jehličnatých). Vyloučené zóny: okruh 14 m kolem rotundy, budovy + 3 m, cesty + 1,8 m, silnice + 3 m. LOD pro SketchUp obsahuje 2 904 stromů.
+- **Vegetace (ZABAGED®):** les 1 strom / 30 m²; okolí rotundy do 34 m a průhledový pruh k Boumově chatě jsou bez stromů, stromy blíž vrcholu jsou nižší (0,80–1,0× výška). Celkem 28 025 stromů (26 149 listnatých, 1 876 jehličnatých). Vyloučené zóny: budovy + 3 m, cesty + 1,8 m, silnice + 3 m. LOD pro SketchUp obsahuje 2 535 stromů.
 - **Boumova chata:** ZABAGED®, zjednodušený blok se sedlovou střechou (~105 m JJZ od rotundy); cesty a silnice jsou vidět v ortofotu.
 
 ## Skripty (`source/scripts/`)

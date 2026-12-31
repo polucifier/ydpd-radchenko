@@ -23,7 +23,7 @@
       <span class="chip">SketchUp 2026</span>
       <span class="chip">glTF / GLB</span>
       <span class="chip">DMR 5G &amp; ortofoto ČÚZK</span>
-      <span class="chip">29 000 stromů (instancing)</span>
+      <span class="chip">28 000 stromů (instancing)</span>
       <span class="chip">model-viewer</span>
     </div>
   </div>
@@ -69,7 +69,7 @@
           <div slot="progress-bar" class="bar"><div></div></div>
           <button slot="hotspot-rot" class="hotspot" data-position="0m 468.5m 4.4m" data-normal="0m 0m 1m" data-title="Rotunda sv. Jiří a sv. Vojtěcha" data-text="Románská rotunda na vrcholu Řípu. Vlastní 3D model podle plánů, řezů a fotografií – zdivo, římsy, střechy, okna, portál, dveře, sdružená okna věže a kříž.">Rotunda</button>
           <button slot="hotspot-chata" class="hotspot" data-position="-36m 461.2m 98m" data-normal="0m 1m 0m" data-title="Boumova chata" data-text="Turistická chata jižně pod vrcholem hory.">Boumova chata</button>
-          <button slot="hotspot-les" class="hotspot" data-position="52m 449m 70m" data-normal="0m 1m 0m" data-title="Les na Řípu" data-text="27 132 listnatých a 1 846 jehličnatých stromů (ZABAGED) rozmístěných v lese podle dat; v GLB jsou kresleny instancovaně.">Les</button>
+          <button slot="hotspot-les" class="hotspot" data-position="52m 449m 70m" data-normal="0m 1m 0m" data-title="Les na Řípu" data-text="26 149 listnatých a 1 876 jehličnatých stromů (ZABAGED) rozmístěných v lese podle dat; v GLB jsou kresleny instancovaně.">Les</button>
         </model-viewer>
         <div class="cam-btns" id="cams-scene">
           <button data-target="0m 463.5m 0m" data-orbit="0deg 64deg 50m" data-fov="38deg">Rotunda od jihu</button>
@@ -111,14 +111,14 @@
         <div class="psv-box"><div id="psv"></div></div>
         <div class="cam-btns" id="pano-btns">
           <button data-pano="pred-rotundou">Před rotundou</button>
-          <button data-pano="u-veze">U věže</button>
-          <button data-pano="u-apsidy">U apsidy</button>
+          <button data-pano="za-rotundou">Za rotundou</button>
+          <button data-pano="u-chaty">U Boumovy chaty</button>
           <button data-pano="nadhled">Nadhled</button>
         </div>
         <div class="pano-caption">Panorama 360° – Před rotundou (vyrenderováno z 3D scény)</div>
       </div>
     </div>
-    <p class="hint">Tip: režim <strong>Detail rotundy</strong> načítá menší soubor <code>rotunda.glb</code> (1,9 MB), celá scéna <code>scena_web.glb</code> má 11,3 MB. Režim <strong>Panorama 360°</strong> nabízí čtyři propojená panoramata vyrenderovaná z této scény v knihovně <a href="https://photo-sphere-viewer.js.org/" target="_blank" rel="noopener">Photo Sphere Viewer</a> – klikněte na <span class="pin-demo pin-info">ⓘ</span> pro popis a dobovou fotografii, nebo na <span class="pin-demo pin-go">➜</span> pro přesun na jiné panorama.</p>
+    <p class="hint">Tip: režim <strong>Detail rotundy</strong> načítá menší soubor <code>rotunda.glb</code> (1,9 MB), celá scéna <code>scena_web.glb</code> má 11,4 MB. Režim <strong>Panorama 360°</strong> nabízí čtyři propojená panoramata vyrenderovaná z této scény (Před rotundou, Za rotundou, U Boumovy chaty, Nadhled) v knihovně <a href="https://photo-sphere-viewer.js.org/" target="_blank" rel="noopener">Photo Sphere Viewer</a> – klikněte na <span class="pin-demo pin-info">ⓘ</span> pro popis a dobovou fotografii, nebo na <span class="pin-demo pin-go">➜</span> pro přesun na jiné panorama.</p>
   </div>
 </section>
 
@@ -261,7 +261,7 @@
         <h3>Ke stažení (zdrojové soubory)</h3>
         <ul class="dl">
           <li><a href="source/skp/rip-rotunda.skp" download>rip-rotunda.skp</a><span>model rotundy ve SketchUpu 2026 (2,6 MB, bez terénu)</span></li>
-          <li><a href="assets/model/scena_web.glb" download>scena_web.glb</a><span>webová scéna: terén + ortofoto + chata + 28 978 stromů + rotunda (11,3 MB)</span></li>
+          <li><a href="assets/model/scena_web.glb" download>scena_web.glb</a><span>webová scéna: terén + ortofoto + chata + 28 025 stromů + rotunda (11,4 MB)</span></li>
           <li><a href="assets/model/rotunda.glb" download>rotunda.glb</a><span>samotná rotunda v čistém glTF (1,9 MB, počátek ve středu lodi, apsida +X)</span></li>
           <li><a href="https://github.com/polucifier/ydpd-radchenko" target="_blank" rel="noopener">GitHub repozitář projektu</a><span>zdrojové soubory, skripty, podklady</span></li>
         </ul>

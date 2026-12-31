@@ -2,22 +2,23 @@
 """03_trees.py — vygeneruje body stromů podle ZABAGED land-use.
 
 Schéma:
-  les (144)     1/30 m2, v okruhu 100 m od rotundy 1/15 m2 ("hero ring")
-  křoviny (140) 1/30 m2, nízké stromy 3-6 m
+  les (144)     1/30 m2 (hex mřížka s jitterem); okolí rotundy do 34 m a průhledový
+                pruh k Boumově chatě bez stromů; stromy blíž vrcholu jsou nižší
+  křoviny (140) 1/30 m2, nízké stromy 3-5,5 m
   sady (135)    1/100 m2, ovocné stromy 5-8 m
 Typ (typ): 1 = listnatý, 2 = jehličnatý  (řízeno atributy druh_p; smíšené = mix)
 Výška (vyska): dle atributu vyska_p (ZABAGED kategorie výšky porostu)
 Výstupy:
   data/trees_full.npz     pole E, N, alt, typ, vyska, rot, wx, zone, class
   data/stromy_full.csv    totéž čitelně
-  data/trees_lod.npz      řídký výběr pro SketchUp LOD (~2 600 stromů)
+  data/trees_lod.npz      řídký výběr pro SketchUp LOD
   data/trees_summary.json statistika
   preview/kontrola_stromy.jpg  kontrola rozmístění nad ortofotem
 """
 import json, math, os, sys
 import numpy as np
 import shapely
-from shapely.geometry import shape, box, Point
+from shapely.geometry import shape, box, Point, LineString
 from shapely.ops import unary_union
 from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -27,8 +28,11 @@ RNG = np.random.default_rng(20261231)
 HALF_PX = HALF
 sq = box(-HALF, -HALF, HALF, HALF)
 HERO_R = 100.0
-hero = Point(0, 0).buffer(HERO_R, quad_segs=128)
-hero_excl = Point(0, 0).buffer(14.0, quad_segs=64)   # volná plocha okolo rotundy
+hero = Point(0, 0).buffer(HERO_R, quad_segs=128)     # jen pro hustotu LOD
+CLEAR_R = 34.0                                        # volná plocha okolo rotundy
+# průhledový pruh z rotundy k Boumově chatě (lokální E, N; chata je na cca E -36, N -98)
+CLEAR_CORRIDOR = LineString([(0, 0), (-44.0, -112.0)]).buffer(15.0, cap_style=2)
+hero_excl = unary_union([Point(0, 0).buffer(CLEAR_R, quad_segs=64), CLEAR_CORRIDOR])
 
 def features(name):
     return json.load(open(os.path.join(DATA, name)))["features"]
@@ -118,25 +122,22 @@ def pick_height(vyska_p, typ, rng):
     if vyska_p == "nad 20 m":
         return rng.uniform(20.0, 25.0) if typ == 1 else rng.uniform(19.0, 24.0)
     if vyska_p == "od 8 m do 20 m":
-        return rng.uniform(11.0, 19.0)
+        return rng.uniform(10.5, 19.0)
     if vyska_p == "od 2,5 m do 8 m":
         return rng.uniform(4.0, 7.5)
     return rng.uniform(2.5, 4.5)      # "do 2,5 m"
 
 for geom, pr in forest:
     druh = pr.get("druh_p", "neurčeno"); vyska_p = pr.get("vyska_p", "")
-    inner = geom.intersection(hero)
-    outer = geom.difference(hero)
-    for part, cell, zone in ((inner, 15.0, "hero"), (outer, 30.0, "les")):
-        if part.is_empty or part.area < 3.0:
-            continue
-        x, y = lattice(part, cell, RNG)
-        m = keep_inside(x, y, part)
-        x, y = x[m], y[m]
-        for xi, yi in zip(x, y):
-            t = pick_type(druh, RNG)
-            E.append(xi); N.append(yi); TYP.append(t)
-            VYSKA.append(pick_height(vyska_p, t, RNG)); ZONE.append(zone); CLS.append(vyska_p)
+    if geom.is_empty or geom.area < 3.0:
+        continue
+    x, y = lattice(geom, 30.0, RNG)
+    m = keep_inside(x, y, geom)
+    x, y = x[m], y[m]
+    for xi, yi in zip(x, y):
+        t = pick_type(druh, RNG)
+        E.append(xi); N.append(yi); TYP.append(t)
+        VYSKA.append(pick_height(vyska_p, t, RNG)); ZONE.append("les"); CLS.append(vyska_p)
 
 # ---------- křoviny (140) ----------
 shrubs = load_polys("zabaged_lesni_puda_kroviny_140.geojson")
@@ -162,6 +163,13 @@ for geom, pr in gardens:
 
 E = np.array(E); N = np.array(N); TYP = np.array(TYP, dtype=np.uint8)
 VYSKA = np.array(VYSKA); ZONE = np.array(ZONE); CLS = np.array(CLS)
+
+# stromy blíž vrcholu jsou nižší (více prostoru okolo rotundy), dál od vrcholu plná výška
+_r = np.hypot(E, N)
+_t = np.clip((_r - 45.0) / (180.0 - 45.0), 0.0, 1.0); _t = _t * _t * (3.0 - 2.0 * _t)
+_f = 0.80 + 0.20 * _t
+_tall = (ZONE == "les") & np.isin(CLS, ["od 8 m do 20 m", "nad 20 m"])
+VYSKA[_tall] *= (_f[_tall] * RNG.uniform(0.93, 1.07, size=int(_tall.sum()))).astype(VYSKA.dtype)
 
 # ---------- výška terénu z 5m mřížky (bilineárně) ----------
 t = np.load(os.path.join(DATA, "terrain_5m.npz"))
@@ -189,7 +197,7 @@ with open(os.path.join(DATA, "stromy_full.csv"), "w") as f:
 # ---------- LOD pro SketchUp (~2 500-3 000 stromů) ----------
 rng2 = np.random.default_rng(777)
 r = np.hypot(E, N)
-p_keep = np.where(ZONE == "hero", 0.34, np.where(ZONE == "les", 0.085, 0.06))
+p_keep = np.where((ZONE == "les") & (_r < HERO_R), 0.34, np.where(ZONE == "les", 0.085, 0.06))
 keep = rng2.random(E.size) < p_keep
 idx = np.where(keep)[0]
 np.savez_compressed(os.path.join(DATA, "trees_lod.npz"),
@@ -201,13 +209,12 @@ print("LOD trees:", idx.size)
 summary = {
     "stromy_celkem": int(E.size),
     "les_1_30": int((ZONE == "les").sum()),
-    "hero_ring_1_15_do_100m": int((ZONE == "hero").sum()),
     "kroviny": int((ZONE == "kroviny").sum()),
     "sady": int((ZONE == "sady").sum()),
     "listnate": int((TYP == 1).sum()), "jehlicnate": int((TYP == 2).sum()),
     "vyska_min_m": float(VYSKA.min()), "vyska_max_m": float(VYSKA.max()),
     "lod_celkem": int(idx.size),
-    "pozn": "1/30 m2 = hex mrizka ~5.89 m s jitterem; hero ring 1/15 m2 (~4.16 m); vyjmuty budovy (+3 m), cesty (+1.8 m), silnice (+3 m), okruh 14 m okolo rotundy",
+    "pozn": "1/30 m2 = hex mrizka ~5.89 m s jitterem; vyjmuty budovy (+3 m), cesty (+1.8 m), silnice (+3 m), okruh 34 m okolo rotundy a pruh k Bumove chate; stromy bliz vrcholu snizeny na 0.80-1.0 nasobek",
 }
 json.dump(summary, open(os.path.join(DATA, "trees_summary.json"), "w"), indent=1, ensure_ascii=False)
 print(json.dumps(summary, ensure_ascii=False, indent=1))

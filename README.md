@@ -9,7 +9,7 @@ Webová aplikace: **https://polucifier.github.io/ydpd-radchenko/**
 | cesta | obsah |
 |---|---|
 | `index.html` | webová stránka (virtuální prohlídka, popis, historie, podklady, zdroje) |
-| `assets/model/scena_web.glb` | webová scéna: terén 1300 × 1300 m (DMR 5G + ortofoto 4096²), Boumova chata, 28 978 instancovaných stromů, rotunda |
+| `assets/model/scena_web.glb` | webová scéna: terén 1300 × 1300 m (DMR 5G + ortofoto 4096²), Boumova chata, 28 025 instancovaných stromů, rotunda |
 | `assets/model/rotunda.glb` | samotná rotunda v čistém glTF (19 tis. trojúhelníků) |
 | `assets/img/`, `assets/pano/` | fotografie, plány a mapy na webu; 4 panoramata 360° (4096 × 2048 px) |
 | `assets/vendor/` | model-viewer 4.4.0, Photo Sphere Viewer 5.15.1, three.js r185, HDRI obloha (Poly Haven, CC0) |
@@ -24,8 +24,8 @@ Webová aplikace: **https://polucifier.github.io/ydpd-radchenko/**
 ## Popis
 
 - **Model rotundy** – vlastní model v SketchUpu 2026: loď, apsida a věž jako duté válce, vyžlabené římsy (cavetto), střechy podle historického řezu B. Gruebera (1871) upravené podle řezu 03 (Nováček 2011), okna s šikmými špaletami, kamenný portál s dveřmi, sdružená okna věže (bifora) a zlacený kříž. Díly jsou pojmenované skupiny a komponenty s tagy.
-- **Terén a okolí** – DMR 5G (5m mřížka), Ortofoto ČR 4096², ZABAGED (Boumova chata jako blok, les). Les tvoří 28 978 stromů (27 132 listnatých, 1 846 jehličnatých) kreslených instancovaně.
-- **Web** – statická stránka: `<model-viewer>` (celá scéna / detail rotundy, přednastavené pohledy, hotspoty), Photo Sphere Viewer s 4 propojenými 360° panoramaty (Před rotundou, U věže, U apsidy, Nadhled) a sekce Popis, Historie, Podklady, Zdroje. Všechny soubory jsou lokální.
+- **Terén a okolí** – DMR 5G (5m mřížka), Ortofoto ČR 4096², ZABAGED (Boumova chata jako blok, les). Les tvoří 28 025 stromů (26 149 listnatých, 1 876 jehličnatých) kreslených instancovaně; okolí rotundy je volnější a k Boumově chatě vede průhledový pruh.
+- **Web** – statická stránka: `<model-viewer>` (celá scéna / detail rotundy, přednastavené pohledy, hotspoty), Photo Sphere Viewer s 4 propojenými 360° panoramaty (Před rotundou, Za rotundou, U Boumovy chaty, Nadhled) a sekce Popis, Historie, Podklady, Zdroje. Všechny soubory jsou lokální.
 
 ## Data, zdroje a licence
 

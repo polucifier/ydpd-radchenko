@@ -1,13 +1,12 @@
 {
- "stromy_celkem": 28978,
- "les_1_30": 24900,
- "hero_ring_1_15_do_100m": 1867,
- "kroviny": 2144,
- "sady": 67,
- "listnate": 27132,
- "jehlicnate": 1846,
- "vyska_min_m": 2.5012835779482288,
- "vyska_max_m": 24.997144490500016,
- "lod_celkem": 2904,
- "pozn": "1/30 m2 = hex mrizka ~5.89 m s jitterem; hero ring 1/15 m2 (~4.16 m); vyjmuty budovy (+3 m), cesty (+1.8 m), silnice (+3 m), okruh 14 m okolo rotundy"
+ "stromy_celkem": 28025,
+ "les_1_30": 25808,
+ "kroviny": 2147,
+ "sady": 70,
+ "listnate": 26149,
+ "jehlicnate": 1876,
+ "vyska_min_m": 2.5004248049179205,
+ "vyska_max_m": 26.65559142726217,
+ "lod_celkem": 2535,
+ "pozn": "1/30 m2 = hex mrizka ~5.89 m s jitterem; vyjmuty budovy (+3 m), cesty (+1.8 m), silnice (+3 m), okruh 34 m okolo rotundy a pruh k Bumove chate; stromy bliz vrcholu snizeny na 0.80-1.0 nasobek"
 }

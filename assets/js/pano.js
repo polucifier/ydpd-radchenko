@@ -7,14 +7,28 @@ const abs = (p) => new URL(p, BASE).href;
 
 // camera positions of the panoramas in scene coordinates [X east, Y altitude, Z south]
 const PANOS = {
-  'pred-rotundou': { label: 'Před rotundou', file: 'assets/pano/pred-rotundou.jpg', pos: [0.0, 464.332, 10.5], zoom: 35 },
-  'u-veze':        { label: 'U věže',        file: 'assets/pano/u-veze.jpg',        pos: [-8.5, 464.223, 8.5], zoom: 35 },
-  'u-apsidy':      { label: 'U apsidy',      file: 'assets/pano/u-apsidy.jpg',      pos: [7.8, 464.744, 4.5], zoom: 35 },
-  'nadhled':       { label: 'Nadhled',       file: 'assets/pano/nadhled.jpg',       pos: [0.8, 471.722, 15.5], zoom: 35 },
+  'pred-rotundou': { label: 'Před rotundou',   file: 'assets/pano/pred-rotundou.jpg', pos: [0.0, 464.332, 10.5], zoom: 35 },
+  'za-rotundou':   { label: 'Za rotundou',     file: 'assets/pano/za-rotundou.jpg',   pos: [0.0, 464.559, -14.0], zoom: 35 },
+  'u-chaty':       { label: 'U Boumovy chaty', file: 'assets/pano/u-chaty.jpg',       pos: [-22.0, 457.692, 84.0], zoom: 35 },
+  'nadhled':       { label: 'Nadhled',         file: 'assets/pano/nadhled.jpg',       pos: [0.8, 471.722, 15.5], zoom: 35 },
+};
+
+// initial view direction (target point in scene coordinates) for each panorama
+const TARGETS = {
+  'pred-rotundou': [0.0, 465.2, 1.0],
+  'za-rotundou':   [0.0, 465.2, -1.0],
+  'u-chaty':       [-36.3, 457.0, 98.5],
+  'nadhled':       [0.0, 465.5, 0.0],
 };
 
 // world points of interest [X, Y, Z] + HTML info panel content
 const POI = {
+  rotunda: {
+    pt: [0.0, 465.8, 2.0], label: 'Rotunda',
+    html: `<h4>Rotunda sv. Jiří a sv. Vojtěcha</h4>
+      <p>Románská rotunda na vrcholu hory Říp. Sestává z kruhové lodi, na východě k ní přiléhá půlkruhová apsida, na západě válcová věž. Stavba je dnes omítnutá, vstup na jižní straně lodi tvoří půlkruhově zaklenutý portál.</p>
+      <figure><img loading="lazy" src="assets/img/foto/01-celkovy-pohled-2017.jpg" alt="Rotunda od jihu"><figcaption>Rotunda od jihu, 2017 – Ben Skála (Benfoto), CC BY-SA 4.0, Wikimedia Commons</figcaption></figure>`,
+  },
   portal: {
     pt: [0.0, 461.95, 4.3], label: 'Portál',
     html: `<h4>Jižní portál</h4>
@@ -46,7 +60,7 @@ const POI = {
       <figure><img loading="lazy" src="assets/img/foto/15-malba-Liebscher-19stol.jpg" alt="Malba rotundy K. Liebschera"><figcaption>Karel Liebscher – malba rotundy, 19. století (public domain), Wikimedia Commons</figcaption></figure>`,
   },
   chata: {
-    pt: [-36.0, 460.4, 98.0], label: 'Boumova chata',
+    pt: [-36.3, 458.8, 98.5], label: 'Boumova chata',
     html: `<h4>Boumova chata</h4>
       <p>Turistická chata jižně pod vrcholem hory.</p>
       <figure><img loading="lazy" src="assets/img/foto/06-prehledovy-pohled-Sedlacek.jpg" alt="Přehledový pohled na rotundu"><figcaption>Přehledový pohled s okolím – Jiří Sedláček, CC BY-SA 3.0, Wikimedia Commons</figcaption></figure>`,
@@ -54,7 +68,7 @@ const POI = {
   les: {
     pt: [34.0, 456.0, 32.0], label: 'Les',
     html: `<h4>Les a terén</h4>
-      <p>Terén vychází z DMR 5G a ortofota ČR, © ČÚZK. Les tvoří <strong>28 978 stromů</strong> (27 132 listnatých, 1 846 jehličnatých) rozmístěných podle dat ZABAGED; v GLB jsou kresleny instancovaně.</p>
+      <p>Terén vychází z DMR 5G a ortofota ČR, © ČÚZK. Les tvoří <strong>28 025 stromů</strong> (26 149 listnatých, 1 876 jehličnatých) rozmístěných podle dat ZABAGED; v GLB jsou kresleny instancovaně.</p>
       <figure><img loading="lazy" src="assets/img/foto/11-hora-Rip-z-dalky.jpg" alt="Hora Říp z dálky"><figcaption>Hora Říp z dálky – Digiart1, CC BY-SA 4.0, Wikimedia Commons</figcaption></figure>`,
   },
   krajina: {
@@ -67,8 +81,8 @@ const POI = {
 
 const POI_BY_PANO = {
   'pred-rotundou': ['portal', 'okna', 'vez', 'strechy', 'apsida'],
-  'u-veze':        ['vez', 'portal', 'okna', 'strechy'],
-  'u-apsidy':      ['apsida', 'okna', 'portal', 'strechy'],
+  'za-rotundou':   ['rotunda', 'vez', 'strechy', 'apsida'],
+  'u-chaty':       ['chata', 'rotunda', 'les'],
   'nadhled':       ['portal', 'strechy', 'apsida', 'chata', 'les', 'krajina'],
 };
 
@@ -81,10 +95,12 @@ function lookAt(cam, pt) {
 function markersFor(id) {
   const p = PANOS[id];
   const out = [];
+  const placed = [];
   (POI_BY_PANO[id] || []).forEach((key) => {
     const poi = POI[key];
     if (!poi) return;
     const pos = lookAt(p.pos, poi.pt);
+    placed.push(pos);
     out.push({
       id: 'info-' + key, position: pos,
       html: `<span class="pin pin-info">ⓘ ${poi.label}</span>`,
@@ -94,15 +110,24 @@ function markersFor(id) {
     });
   });
   // linked panoramas: markers leading to the other viewpoints
+  const gotoMarkers = [];
   Object.keys(PANOS).forEach((other) => {
     if (other === id) return;
     const q = PANOS[other];
-    const pos = lookAt(p.pos, [q.pos[0], q.pos[1] + 2.2, q.pos[2]]);
+    gotoMarkers.push({ other, label: q.label, pos: lookAt(p.pos, [q.pos[0], q.pos[1] + 2.2, q.pos[2]]) });
+  });
+  gotoMarkers.sort((a, b) => a.pos.yaw - b.pos.yaw);
+  gotoMarkers.forEach((g) => {
+    let tries = 0;
+    while (placed.some((pp) => Math.abs(pp.yaw - g.pos.yaw) < 0.22 && Math.abs(pp.pitch - g.pos.pitch) < 0.14) && tries < 6) {
+      g.pos.pitch -= 0.16; tries++;
+    }
+    placed.push(g.pos);
     out.push({
-      id: 'go-' + other, position: pos,
-      html: `<span class="pin pin-go">➜ ${q.label}</span>`,
-      tooltip: 'Přejít na panorama: ' + q.label,
-      data: { goto: other },
+      id: 'go-' + g.other, position: g.pos,
+      html: `<span class="pin pin-go">➜ ${g.label}</span>`,
+      tooltip: 'Přejít na panorama: ' + g.label,
+      data: { goto: g.other },
       style: { cursor: 'pointer' },
     });
   });
@@ -127,7 +152,7 @@ function showPano(id, opts = {}) {
   if (!viewer) return;
   const p = PANOS[id];
   if (!p) return;
-  const target = opts.target || (id === 'nadhled' ? [0.0, 465.5, 0.0] : [0.0, 465.2, 1.0]);
+  const target = opts.target || TARGETS[id] || [0.0, 465.2, 1.0];
   let pos;
   if (typeof opts.yaw === 'number') pos = { yaw: opts.yaw, pitch: opts.pitch || 0 };
   else pos = lookAt(p.pos, target);
@@ -150,7 +175,7 @@ function showPano(id, opts = {}) {
 function initPano() {
   if (viewer) return;
   const p0 = 'pred-rotundou';
-  const start = lookAt(PANOS[p0].pos, [0.0, 465.2, 1.0]);
+  const start = lookAt(PANOS[p0].pos, TARGETS[p0]);
   viewer = new Viewer({
     container: document.getElementById('psv'),
     panorama: abs(PANOS[p0].file),
