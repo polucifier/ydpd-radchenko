@@ -191,3 +191,14 @@ footer a{color:#e6c77f}
   .seg-btn{width:100%;padding:9px 12px;font-size:.9rem;border-radius:12px}
   .viewer-bar .switch{padding:2px 0}
 }
+
+
+/* PSV fixed navigation buttons (linked panoramas) */
+.pano-links{position:absolute;left:12px;top:12px;z-index:8;display:flex;flex-wrap:wrap;gap:8px;max-width:calc(100% - 24px)}
+.pano-link{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font:600 12px/1 var(--sans);padding:8px 12px;border-radius:999px;background:#2c2823;color:#f6efe0;border:2px solid #e6c77f;box-shadow:0 3px 10px rgba(0,0,0,.35);cursor:pointer;transition:background .15s,transform .15s}
+.pano-link:hover{background:#40382e;transform:translateY(-1px)}
+.pano-link span{color:#e6c77f}
+@media (max-width:640px){
+  .pano-links{left:8px;top:8px;gap:6px;max-width:calc(100% - 16px)}
+  .pano-link{font-size:11px;padding:6px 9px}
+}

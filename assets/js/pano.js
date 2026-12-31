@@ -86,6 +86,14 @@ const POI_BY_PANO = {
   'nadhled':       ['portal', 'strechy', 'apsida', 'chata', 'les', 'krajina'],
 };
 
+// linked panoramas (navigation buttons in the top-left corner of the viewer)
+const GOTO = {
+  'pred-rotundou': ['za-rotundou', 'u-chaty', 'nadhled'],
+  'za-rotundou':   ['nadhled', 'pred-rotundou'],
+  'u-chaty':       ['nadhled', 'pred-rotundou'],
+  'nadhled':       ['pred-rotundou', 'za-rotundou', 'u-chaty'],
+};
+
 function lookAt(cam, pt) {
   const dx = pt[0] - cam[0], dy = pt[1] - cam[1], dz = pt[2] - cam[2];
   const len = Math.hypot(dx, dy, dz) || 1;
@@ -95,12 +103,10 @@ function lookAt(cam, pt) {
 function markersFor(id) {
   const p = PANOS[id];
   const out = [];
-  const placed = [];
   (POI_BY_PANO[id] || []).forEach((key) => {
     const poi = POI[key];
     if (!poi) return;
     const pos = lookAt(p.pos, poi.pt);
-    placed.push(pos);
     out.push({
       id: 'info-' + key, position: pos,
       html: `<span class="pin pin-info">ⓘ ${poi.label}</span>`,
@@ -109,29 +115,23 @@ function markersFor(id) {
       content: poi.html,
     });
   });
-  // linked panoramas: markers leading to the other viewpoints
-  const gotoMarkers = [];
-  Object.keys(PANOS).forEach((other) => {
-    if (other === id) return;
-    const q = PANOS[other];
-    gotoMarkers.push({ other, label: q.label, pos: lookAt(p.pos, [q.pos[0], q.pos[1] + 2.2, q.pos[2]]) });
-  });
-  gotoMarkers.sort((a, b) => a.pos.yaw - b.pos.yaw);
-  gotoMarkers.forEach((g) => {
-    let tries = 0;
-    while (placed.some((pp) => Math.abs(pp.yaw - g.pos.yaw) < 0.22 && Math.abs(pp.pitch - g.pos.pitch) < 0.14) && tries < 6) {
-      g.pos.pitch -= 0.16; tries++;
-    }
-    placed.push(g.pos);
-    out.push({
-      id: 'go-' + g.other, position: g.pos,
-      html: `<span class="pin pin-go">➜ ${g.label}</span>`,
-      tooltip: 'Přejít na panorama: ' + g.label,
-      data: { goto: g.other },
-      style: { cursor: 'pointer' },
-    });
-  });
   return out;
+}
+
+function updateGoto(id) {
+  const box = document.getElementById('pano-links');
+  if (!box) return;
+  box.innerHTML = '';
+  (GOTO[id] || []).forEach((other) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pano-link';
+    b.dataset.goto = other;
+    b.innerHTML = `<span aria-hidden="true">➜</span> ${PANOS[other].label}`;
+    b.title = 'Přejít na panorama: ' + PANOS[other].label;
+    b.addEventListener('click', () => showPano(other));
+    box.appendChild(b);
+  });
 }
 
 const CZ = {
@@ -158,6 +158,7 @@ function showPano(id, opts = {}) {
   else pos = lookAt(p.pos, target);
   currentId = id;
   setActiveBtn(id);
+  updateGoto(id);
   viewer.panel.hide();
   if (viewer.getPanorama && viewer.getPanorama() && currentId === id && viewer.__cur === id) {
     viewer.animate({ yaw: pos.yaw, pitch: pos.pitch, zoom: p.zoom, speed: '700ms' });
@@ -190,6 +191,7 @@ function initPano() {
   markersPlugin = viewer.getPlugin(MarkersPlugin);
   window.__psv = viewer; window.__psvMarkers = markersPlugin;
   currentId = p0; viewer.__cur = p0; setActiveBtn(p0);
+  updateGoto(p0);
   markersPlugin.setMarkers(markersFor(p0), true);
 
   viewer.addEventListener('panorama-loaded', () => {
@@ -199,14 +201,6 @@ function initPano() {
   });
   viewer.addEventListener('ready', () => {
     try { markersPlugin.setMarkers(markersFor(currentId), true); } catch (e) {}
-  });
-
-  markersPlugin.addEventListener('select-marker', (e) => {
-    const m = e.marker || (e.detail && e.detail.marker);
-    const goto = m && m.config && m.config.data && m.config.data.goto;
-    if (goto) {
-      showPano(goto);
-    }
   });
 
   document.querySelectorAll('#pano-btns button').forEach((b) => {
