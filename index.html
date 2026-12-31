@@ -6,7 +6,7 @@
 <title>Rotunda sv. Jiří a sv. Vojtěcha na Řípu – 3D model a virtuální prohlídka</title>
 <meta name="description" content="Semestrální práce 155YDPD: 3D model rotundy sv. Jiří a sv. Vojtěcha na Řípu v SketchUpu, terén a okolí vrchu Říp, virtuální prohlídka a podklady.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232f2a24'/%3E%3Cpath d='M13 26V6h6v20zM8 13h16v5H8z' fill='%23d8b25c'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=20261231f">
 <script type="module" src="assets/vendor/model-viewer.min.js"></script>
 <link rel="stylesheet" href="assets/vendor/psv/index.css">
 <link rel="stylesheet" href="assets/vendor/psv/markers/index.css">
@@ -108,7 +108,7 @@
       </div>
 
       <div class="viewer-wrap hidden" id="wrap-pano">
-        <div class="psv-box"><div id="psv"></div><div class="pano-links" id="pano-links" aria-label="Přesun na jiné panorama"></div></div>
+        <div class="psv-box"><div id="psv"></div></div>
         <div class="cam-btns" id="pano-btns">
           <button data-pano="pred-rotundou">Před rotundou</button>
           <button data-pano="za-rotundou">Za rotundou</button>
@@ -118,7 +118,7 @@
         <div class="pano-caption">Panorama 360° – Před rotundou (vyrenderováno z 3D scény)</div>
       </div>
     </div>
-    <p class="hint">Tip: režim <strong>Detail rotundy</strong> načítá menší soubor <code>rotunda.glb</code> (1,9 MB), celá scéna <code>scena_web.glb</code> má 11,4 MB. Režim <strong>Panorama 360°</strong> nabízí čtyři propojená panoramata vyrenderovaná z této scény (Před rotundou, Za rotundou, U Boumovy chaty, Nadhled) v knihovně <a href="https://photo-sphere-viewer.js.org/" target="_blank" rel="noopener">Photo Sphere Viewer</a> – klikněte na <span class="pin-demo pin-info">ⓘ</span> pro popis a dobovou fotografii, nebo na tlačítko <span class="pin-demo pin-go">➜</span> v levém horním rohu panoramatu pro přesun na jiné panorama.</p>
+    <p class="hint">Tip: režim <strong>Detail rotundy</strong> načítá menší soubor <code>rotunda.glb</code> (1,9 MB), celá scéna <code>scena_web.glb</code> má 11,4 MB. Režim <strong>Panorama 360°</strong> nabízí čtyři propojená panoramata vyrenderovaná z této scény (Před rotundou, Za rotundou, U Boumovy chaty, Nadhled) v knihovně <a href="https://photo-sphere-viewer.js.org/" target="_blank" rel="noopener">Photo Sphere Viewer</a> – klikněte na <span class="pin-demo pin-info">ⓘ</span> pro popis a dobovou fotografii, nebo na <span class="pin-demo pin-go">➜</span> pro přesun na jiné panorama.</p>
   </div>
 </section>
 
@@ -284,7 +284,7 @@
   <figure><img id="lb-img" src="" alt=""><figcaption id="lb-cap"></figcaption></figure>
 </div>
 
-<script src="assets/js/app.js" defer></script>
-<script type="module" src="assets/js/pano.js"></script>
+<script src="assets/js/app.js?v=20261231f" defer></script>
+<script type="module" src="assets/js/pano.js?v=20261231f"></script>
 </body>
 </html>
