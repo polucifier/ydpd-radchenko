@@ -4,7 +4,7 @@
 
   // ---------- viewer toggle ----------
   const segBtns = document.querySelectorAll('.seg-btn');
-  const wraps = {scene: document.getElementById('wrap-scene'), detail: document.getElementById('wrap-detail')};
+  const wraps = {scene: document.getElementById('wrap-scene'), detail: document.getElementById('wrap-detail'), pano: document.getElementById('wrap-pano')};
   const mvs = {scene: document.getElementById('mv-scene'), detail: document.getElementById('mv-detail')};
   let current = 'scene';
 
@@ -12,6 +12,7 @@
     current = key;
     segBtns.forEach(b=>b.classList.toggle('active', b.dataset.model===key));
     Object.keys(wraps).forEach(k=>wraps[k].classList.toggle('hidden', k!==key));
+    window.dispatchEvent(new CustomEvent('viewer-changed', {detail: key}));
     const mv = mvs[key];
     if(mv && mv.loaded===false){ try{ mv.dismissPoster && mv.dismissPoster(); }catch(e){} }
   }

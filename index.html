@@ -8,6 +8,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232f2a24'/%3E%3Cpath d='M13 26V6h6v20zM8 13h16v5H8z' fill='%23d8b25c'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/css/style.css">
 <script type="module" src="assets/vendor/model-viewer.min.js"></script>
+<link rel="stylesheet" href="assets/vendor/psv/index.css">
+<link rel="stylesheet" href="assets/vendor/psv/markers/index.css">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.js","three/addons/":"./assets/vendor/three/addons/","@photo-sphere-viewer/core":"./assets/vendor/psv/index.module.js"}}</script>
 </head>
 <body>
 
@@ -48,6 +51,7 @@
       <div class="seg" role="tablist" aria-label="Model">
         <button class="seg-btn active" data-model="scene" role="tab">Celá scéna (terén + okolí)</button>
         <button class="seg-btn" data-model="detail" role="tab">Detail rotundy</button>
+        <button class="seg-btn" data-model="pano" role="tab">Panorama 360° (PSV)</button>
       </div>
       <label class="switch"><input type="checkbox" id="autorotate"> automatické otáčení</label>
     </div>
@@ -102,8 +106,19 @@
           <button data-target="0m 6.5m 0m" data-orbit="20deg 36deg 36m" data-fov="38deg">Ptačí perspektiva</button>
         </div>
       </div>
+
+      <div class="viewer-wrap hidden" id="wrap-pano">
+        <div class="psv-box"><div id="psv"></div></div>
+        <div class="cam-btns" id="pano-btns">
+          <button data-pano="pred-rotundou">Před rotundou</button>
+          <button data-pano="u-veze">U věže</button>
+          <button data-pano="u-apsidy">U apsidy</button>
+          <button data-pano="nadhled">Nadhled</button>
+        </div>
+        <div class="pano-caption">Panorama 360° – Před rotundou (vyrenderováno z 3D scény)</div>
+      </div>
     </div>
-    <p class="hint">Tip: v režimu <em>Detail rotundy</em> se scéna načte zvlášť (menší soubor <code>rotunda.glb</code>, 1,9 MB); celá scéna <code>scena_web.glb</code> má 11,3 MB. Model lze stáhnout níže v sekci Podklady / Zdroje.</p>
+    <p class="hint">Tip: režim <strong>Detail rotundy</strong> načítá menší soubor <code>rotunda.glb</code> (1,9 MB), celá scéna <code>scena_web.glb</code> má 11,3 MB. Režim <strong>Panorama 360°</strong> nabízí čtyři propojená panoramata vyrenderovaná z této scény v knihovně <a href="https://photo-sphere-viewer.js.org/" target="_blank" rel="noopener">Photo Sphere Viewer</a> – klikněte na <span class="pin-demo pin-info">ⓘ</span> pro popis a dobovou fotografii, nebo na <span class="pin-demo pin-go">➜</span> pro přesun na jiné panorama.</p>
   </div>
 </section>
 
@@ -260,7 +275,8 @@
           <li><strong>Budovy a cesty:</strong> ZABAGED® (budovy, silnice, cesty), © ČÚZK; Boumova chata jako zjednodušený blok.</li>
           <li><strong>Vegetace:</strong> ZABAGED® – lesní půda, stromy, křoviny, sady (data ze cvičení 10); 28 978 stromů (27 132 listnatých, 1 846 jehličnatých) jako instancované low-poly modely.</li>
           <li><strong>Model rotundy:</strong> vlastní model v SketchUp 2026 (skupiny a komponenty: zdivo, římsy, střechy, okna, portál, dveře, sdružená okna věže, kříž) podle plánů a fotografií.</li>
-          <li><strong>Webová aplikace:</strong> HTML/CSS/JS, <a href="https://modelviewer.dev/" target="_blank" rel="noopener">Google &lt;model-viewer&gt;</a> 4.4.0 (Apache-2.0), vlastní skripty v Pythonu (numpy, Pillow, shapely) pro terén, stromy, GLB a textury.</li>
+          <li><strong>Webová aplikace:</strong> HTML/CSS/JS, <a href="https://modelviewer.dev/" target="_blank" rel="noopener">Google &lt;model-viewer&gt;</a> 4.4.0 (Apache-2.0), <a href="https://photo-sphere-viewer.js.org/" target="_blank" rel="noopener">Photo Sphere Viewer</a> 5.15.1 + Markers plugin (MIT) s three.js r185 pro virtuální prohlídku; vlastní skripty v Pythonu (numpy, Pillow, shapely) pro terén, stromy, GLB a textury.</li>
+          <li><strong>Panoramata 360°:</strong> 4 propojená ekvikrektangulární panoramata (4096 × 2048 px) vyrenderovaná z webové scény (three.js) ze čtyř stanovišť v okolí rotundy – Před rotundou, U věže, U apsidy a Nadhled; interaktivní tlačítka (markery) zobrazují popis, dobové fotografie a odkazy na ostatní panoramata.</li>
           <li><strong>Osvětlení scény:</strong> HDRI <em>Kloofendal 48d Partly Cloudy (Pure Sky)</em>, Poly Haven, CC0.</li>
           <li><strong>Textury rotundy:</strong> vlastní procedurální textury (omítka, šindel, kov, kámen, sklo, okenice, zlacení, dřevo) – soubory i generátor v repozitáři.</li>
         </ul>
@@ -319,5 +335,6 @@
 </div>
 
 <script src="assets/js/app.js" defer></script>
+<script type="module" src="assets/js/pano.js"></script>
 </body>
 </html>

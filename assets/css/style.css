@@ -150,3 +150,34 @@ footer a{color:#e6c77f}
 @media (max-width:420px){
   .grid4,.grid3,.grid3.wide{grid-template-columns:1fr 1fr}
 }
+
+/* ---------- PSV panoramas ---------- */
+.psv-box{position:relative;background:#0f1318}
+#psv{width:100%;height:min(72vh,640px)}
+.psv-box::after{content:"Panorama 360° – tažením myší se rozhlížíte, kolečkem přibližujete";position:absolute;left:14px;bottom:52px;color:#fff;font-size:.78rem;background:rgba(20,18,14,.55);padding:4px 10px;border-radius:999px;pointer-events:none;z-index:5}
+.pano-caption{padding:8px 14px 12px;font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);background:#faf6ee}
+.pin{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font:600 12px/1 var(--sans);padding:6px 10px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.35);border:2px solid #fff}
+.pin-info{background:#fff8e6;color:#2c2823;border-color:var(--gold)}
+.pin-go{background:#2c2823;color:#f6efe0;border-color:#e6c77f}
+.pin-demo{display:inline-block;font:600 .82rem/1 var(--sans);padding:3px 7px;border-radius:999px;border:2px solid var(--gold);background:#fff8e6;color:#2c2823;vertical-align:middle}
+.pin-demo.pin-go{background:#2c2823;color:#f6efe0;border-color:#e6c77f}
+.psv-panel{background:rgba(252,249,242,.97)!important;color:var(--ink)!important}
+.psv-panel .psv-panel-content{padding:14px 16px!important;font-family:var(--sans);font-size:.88rem;line-height:1.5}
+.psv-panel .psv-panel-content h4{font-family:var(--serif);font-size:1.15rem;margin:0 0 8px}
+.psv-panel .psv-panel-content p{margin:0 0 10px}
+.psv-panel .psv-panel-content figure{margin:8px 0 0}
+.psv-panel .psv-panel-content img{width:100%;height:auto;border-radius:8px;display:block}
+.psv-panel .psv-panel-content figcaption{font-size:.74rem;color:var(--muted);padding-top:5px;line-height:1.35}
+.psv-panel__close-button,.psv-panel-close-button{color:var(--ink)!important}
+@media (max-width:640px){
+  .psv-box::after{display:none}
+  #psv{height:62vh}
+  .pin{font-size:11px;padding:5px 8px}
+}
+
+/* PSV side panel readability */
+.psv-panel, .psv-panel *{color:#2c2823 !important}
+.psv-panel{background:rgba(252,249,242,.985) !important;border-left:1px solid #ddd4c3}
+.psv-panel .psv-panel-content h4{color:#2c2823 !important}
+.psv-panel .psv-panel-content figcaption{color:#6b6258 !important}
+.psv-panel-close-button, .psv-panel__close-button{filter:none !important}
