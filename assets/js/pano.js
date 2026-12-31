@@ -18,31 +18,31 @@ const POI = {
   portal: {
     pt: [0.0, 461.95, 4.3], label: 'Portál',
     html: `<h4>Jižní portál</h4>
-      <p>Půlkruhově zaklenutý portál s hladkým ostěním. Světlost <strong>1,14 m</strong>, výška po překlad <strong>2,10 m</strong>, ostění 1,66 m, vrchol 3,31 m. Dvoukřídlé kovové dveře (tmavě zelený patinovaný plech) jsou vsazené 0,37 m do tloušťky zdi; nad překladem je půlkruhová luneta. Vnější ostění je o 2 cm zapuštěné, další stupeň o 5 cm.</p>
+      <p>Půlkruhově zaklenutý portál s hladkým ostěním. Dvoukřídlé kovové dveře (tmavě zelený patinovaný plech) jsou vsazené hlouběji do tloušťky zdi; nad překladem je půlkruhová luneta. Vnější ostění je mírně zapuštěné.</p>
       <figure><img loading="lazy" src="assets/img/foto/08-portal-vstupu.jpg" alt="Portál rotundy"><figcaption>Portál v roce 2017 – Pohled 111 (Jiří Zelenka), CC BY-SA 4.0, Wikimedia Commons</figcaption></figure>`,
   },
   okna: {
     pt: [0.0, 465.4, 4.25], label: 'Okna lodi',
     html: `<h4>Okna lodi</h4>
-      <p>Dvě úzká okna s šikmými špaletami na jižní straně lodi: vnější otvor <strong>0,62 × 1,46 m</strong>, špalety hluboké 0,5 m se sbíhají k úzké tmavé zasklené štěrbině (0,10 × 0,98 m). Okna nejsou symetrická vůči portálu – západní leží ~30°, východní ~13° od osy.</p>
+      <p>Dvě úzká okna s šikmými špaletami na jižní straně lodi. Špalety se sbíhají k úzké tmavé zasklené štěrbině. Okna nejsou symetrická vůči portálu – západní leží dál od osy, východní blíž.</p>
       <figure><img loading="lazy" src="assets/img/foto/01-celkovy-pohled-2017.jpg" alt="Rotunda od jihu"><figcaption>Rotunda od jihu, 2017 – Ben Skála (Benfoto), CC BY-SA 4.0, Wikimedia Commons</figcaption></figure>`,
   },
   vez: {
     pt: [-5.51, 469.5, 1.6], label: 'Věž',
     html: `<h4>Věž a sdružené okno</h4>
-      <p>Válcová věž (v. Ø <strong>5,15 m</strong>, po římsu 13,32 m) je prolomena dvěma <strong>sdruženými půlkruhově zaklenutými okny</strong> na jihu a severu (bifora): světlost 1,46 × 1,63 m, dva oblouky o poloměru 0,295 m, uprostřed válcový sloupek s krychlovou hlavicí, v hlubokém portálu tmavé lamelové okenice. Na vrcholu je zlacený kříž (do 16,26 m).</p>
+      <p>Válcová věž je prolomena dvěma <strong>sdruženými půlkruhově zaklenutými okny</strong> na jihu a severu (bifora): dva oblouky, uprostřed válcový sloupek s krychlovou hlavicí, v hlubokém portálu tmavé lamelové okenice. Na vrcholu je zlacený kříž.</p>
       <figure><img loading="lazy" src="assets/img/foto/14-historicka-fotografie-1960.jpg" alt="Historická fotografie rotundy"><figcaption>Dobová fotografie, 60. léta 20. stol. – Jana Zemanová, CC BY-SA 4.0, Wikimedia Commons</figcaption></figure>`,
   },
   apsida: {
     pt: [6.2, 462.6, 0.8], label: 'Apsida',
     html: `<h4>Apsida</h4>
-      <p>Půlkruhová apsida na východě (v. Ø <strong>5,38 m</strong>, po římsu 5,11 m, vrchol 6,93 m) se třemi malými půlkruhově zaklenutými okny (0°, ±70° od východu). Střecha je odvozená z historického řezu B. Gruebera (1871) a upravená na výšky podle řezu 03 (Nováček 2011).</p>
+      <p>Půlkruhová apsida na východě se třemi malými půlkruhově zaklenutými okny. Střecha je odvozená z historického řezu B. Gruebera (1871) a upravená podle řezu 03 (Nováček 2011).</p>
       <figure><img loading="lazy" src="assets/img/foto/07-detail-rotundy-Sedlacek.jpg" alt="Detail rotundy od jihovýchodu"><figcaption>Rotunda od jihovýchodu – Jiří Sedláček, CC BY-SA 3.0, Wikimedia Commons</figcaption></figure>`,
   },
   strechy: {
     pt: [0.0, 468.3, 0.0], label: 'Střechy',
     html: `<h4>Střechy a krytina</h4>
-      <p>Úzké, mírně vypuklé střechy – šindelová krytina v pravidelných řadách. Křivky střech byly převzaty z historického řezu B. Gruebera (1871), výšky (stoupání apsida 1,83 m, loď 3,12 m, věž 1,32 m) z řezu 03. Šindel je na všech třech střechách mapován po soustředných kruzích kolem osy (řady rovnoběžné s římsou, dlaždice 0,96 m), takže se textura na kuželové střeše netrhá.</p>
+      <p>Úzké, mírně vypuklé střechy – šindelová krytina v pravidelných řadách. Křivky střech byly převzaty z historického řezu B. Gruebera (1871), výšky podle řezu 03. Šindel je na všech třech střechách mapován po soustředných kruzích kolem osy (řady rovnoběžné s římsou), takže se textura na kuželové střeše netrhá.</p>
       <figure><img loading="lazy" src="assets/img/foto/15-malba-Liebscher-19stol.jpg" alt="Malba rotundy K. Liebschera"><figcaption>Karel Liebscher – malba rotundy, 19. století (public domain), Wikimedia Commons</figcaption></figure>`,
   },
   chata: {
@@ -54,13 +54,13 @@ const POI = {
   les: {
     pt: [34.0, 456.0, 32.0], label: 'Les',
     html: `<h4>Les a terén</h4>
-      <p>Terén 1300 × 1300 m vychází z DMR 5G (5m mřížka) a ortofota ČR (4096²), © ČÚZK. Les tvoří <strong>28 978 stromů</strong> (27 132 listnatých, 1 846 jehličnatých) rozmístěných podle dat ZABAGED; v GLB jsou kresleny instancovaně.</p>
+      <p>Terén vychází z DMR 5G a ortofota ČR, © ČÚZK. Les tvoří <strong>28 978 stromů</strong> (27 132 listnatých, 1 846 jehličnatých) rozmístěných podle dat ZABAGED; v GLB jsou kresleny instancovaně.</p>
       <figure><img loading="lazy" src="assets/img/foto/11-hora-Rip-z-dalky.jpg" alt="Hora Říp z dálky"><figcaption>Hora Říp z dálky – Digiart1, CC BY-SA 4.0, Wikimedia Commons</figcaption></figure>`,
   },
   krajina: {
     pt: [140.0, 430.0, 160.0], label: 'Krajina',
     html: `<h4>Krajina pod Řípem</h4>
-      <p>Vrch Říp (cca 460 m n. m.) je výraznou dominantou rovinaté krajiny Polabí – na modelu je proto terén okolí zjednodušen a ortofoto kolem dokola uzavírá scénu.</p>
+      <p>Vrch Říp je výraznou dominantou rovinaté krajiny Polabí – na modelu je proto terén okolí zjednodušen a ortofoto kolem dokola uzavírá scénu.</p>
       <figure><img loading="lazy" src="assets/img/foto/18-sever-dalkovy-pohled-sirsi-2017.jpg" alt="Dálkový pohled na Říp"><figcaption>Dálkový pohled ze severu – Ajemmirek, CC BY-SA 4.0, Wikimedia Commons</figcaption></figure>`,
   },
 };
