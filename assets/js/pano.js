@@ -18,7 +18,7 @@ const POI = {
   portal: {
     pt: [0.0, 461.95, 4.3], label: 'Portál',
     html: `<h4>Jižní portál</h4>
-      <p>Půlkruhově zaklenutý portál s hladkým ostěním. Dvoukřídlé kovové dveře (tmavě zelený patinovaný plech) jsou vsazené hlouběji do tloušťky zdi; nad překladem je půlkruhová luneta. Vnější ostění je mírně zapuštěné.</p>
+      <p>Půlkruhově zaklenutý portál s hladkým ostěním. Kovové dveře (tmavě zelený patinovaný plech) jsou vsazené hlouběji do tloušťky zdi; nad překladem je půlkruhová luneta. Vnější ostění je mírně zapuštěné.</p>
       <figure><img loading="lazy" src="assets/img/foto/08-portal-vstupu.jpg" alt="Portál rotundy"><figcaption>Portál v roce 2017 – Pohled 111 (Jiří Zelenka), CC BY-SA 4.0, Wikimedia Commons</figcaption></figure>`,
   },
   okna: {
